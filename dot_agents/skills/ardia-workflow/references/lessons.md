@@ -1,0 +1,25 @@
+# Ardia CLI Lessons Log
+
+Concise, verified cross-site lessons from real `ardia` runs. Keep entries short, dated, and tied to a concrete failure; prune entries once an Ardia release fixes them.
+
+## 2026-12-02 (`ardia 0.7.0`)
+
+- **Always pass `--session <slug>` under `rtk` and per-turn agent shells.**
+  - *Symptom:* `no_session_tab` immediately after `ardia browse open`, even when chained with `&&` (`rtk ardia browse open … && rtk ardia browse script …`), plus leaked `a-<hash>` sessions and stray tabs.
+  - *Cause:* Automatic session IDs (`a-<hash>`) depend on the calling process ancestry. Each `rtk` invocation and each separate agent shell tool call gets a new PID, generating a different `a-<hash>` session.
+  - *Rule:* Pass `--session <task-slug>` (or set `AGENT_BROWSER_SESSION=<task-slug>`) on every `ardia browse` command, and close it with `ardia browse --session <task-slug> close` when done.
+
+- **Never call `browse('close')` inside `ardia browse script`.**
+  - *Symptom:* `close can't run inside a script (unknown command)` aborts the script and discards all data gathered before that line.
+  - *Rule:* Return the script's result cleanly and chain `&& rtk ardia browse --session <slug> close` outside the script.
+
+- **Never reference `document` or `window` at top-level in `ardia browse script`.**
+  - *Symptom:* `ReferenceError: document is not defined`.
+  - *Rule:* `script` executes outside the page; put all DOM reads/writes inside `page.evaluate(...)`, `page.$eval(...)`, or `page.$$eval(...)`.
+
+- **Verify state after clicks on shopping/form pages instead of assuming success.**
+  - *Symptom:* Clicking `#add-to-cart-button` on `www.amazon.de` returned `✓` without changing URL or cart count because an Assurant protection side-sheet intercepted the action until declined.
+  - *Rule:* After mutating clicks, check for intercepting overlays/side-sheets and verify the target state (e.g. cart view/count), then save the site-specific trap with `ardia notes append <host> "…"`.
+
+- **Group intentional multi-tab outputs; close scratch tabs.**
+  - *Rule:* When opening several pages for Niklas to review, use `ardia groups create --unpinned --name "<task>" --icon "…" --url …` in one command instead of leaving loose ungrouped tabs.
