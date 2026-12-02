@@ -76,6 +76,7 @@ alias graduateproj='np promote'
 alias ai='codex --dangerously-bypass-approvals-and-sandbox'
 alias hp='homelab-pulumi'
 alias repo='repot cd'
+alias rcd='repot cd'
 
 # >>> otty shell integration >>>
 # Added by Otty — toggle in Settings > Shell > Shell Integration.

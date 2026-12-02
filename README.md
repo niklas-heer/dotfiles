@@ -33,8 +33,8 @@ $HOME/bin/chezmoi init --apply --ssh $GITHUB_USERNAME
 its directory-handoff wrapper, so these work in the shell:
 
 ```sh
-repo                         # built-in repository picker
-repo repot                   # jump to a matching checkout
+rcd                          # built-in repository picker (also aliased as `repo`)
+rcd repot                    # jump to a matching checkout
 repot get owner/project      # clone into the existing ghq-compatible tree
 repot status --no-fetch       # inspect local state without fetching
 repot sync --dry-run          # preview safe updates
