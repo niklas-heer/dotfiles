@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds the cpuflight recorder and reloads it whenever it or its service changes.
-# service hash: {{ include "Library/LaunchAgents/com.niklasheer.cpuflight.plist.tmpl" | sha256sum }}
+# service hash: {{ include "private_Library/LaunchAgents/com.niklasheer.cpuflight.plist.tmpl" | sha256sum }}
 # source hash: {{ range (glob (joinPath .chezmoi.sourceDir "tools/cpuflight/*")) }}{{ include . | sha256sum }} {{ end }}
 set -euo pipefail
 
