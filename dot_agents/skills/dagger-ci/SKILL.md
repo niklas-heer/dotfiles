@@ -25,7 +25,7 @@ The default documentation currently describes the 1.0 beta (`dagger.toml`, `dagg
 
 ## Build and verify
 
-On macOS, try **Kiri** first (`docker --context kiri` or `DOCKER_HOST=unix://$HOME/.kiri/run/docker.sock`), with **OrbStack** (context `orbstack`) as the fallback if Kiri hits compatibility issues with the pinned Dagger release, per Niklas's preference (2026-12-03). Verify the selected Docker context and `docker info` before blaming module code; images and Dagger engine caches are separate per runtime. Do not start or install an unrelated runtime merely because it happens to be installed.
+On macOS, **Kiri** is the default Docker context (`kiri`, socket `unix://$HOME/.kiri/run/docker.sock`), with **OrbStack** (`docker --context orbstack`) as the fallback if Kiri hits compatibility issues with the pinned Dagger release, per Niklas's preference (2026-12-03). Verify the selected Docker context and `docker info` before blaming module code (tools that bypass Docker contexts and read `/var/run/docker.sock` directly need `DOCKER_HOST=unix://$HOME/.kiri/run/docker.sock`); images and Dagger engine caches are separate per runtime. Do not start or install an unrelated runtime merely because it happens to be installed.
 
 Reuse existing native check/build tasks inside a pinned container. Keep provider YAML limited to checkout, installing the pinned Dagger CLI, and calling the pipeline. Add a mise shortcut for the same local invocation. Declare the container-engine prerequisite and verify connectivity before blaming module code.
 

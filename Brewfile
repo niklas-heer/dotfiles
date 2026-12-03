@@ -40,7 +40,6 @@ brew "xh" # better httpie - interact with APIs (get, post, ...)
 brew "oven-sh/bun/bun" # better nodejs
 brew "go" # Go toolchain; also installs the Gofile globals
 brew "docker" # containers ftw 😅
-brew "colima" # running Docker on MacOS
 brew "fd" # better find
 brew "sd" # better sed to replace stuff
 brew "eza" # better ls to list stuff
