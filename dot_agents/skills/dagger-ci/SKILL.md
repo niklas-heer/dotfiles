@@ -25,7 +25,7 @@ The default documentation currently describes the 1.0 beta (`dagger.toml`, `dagg
 
 ## Build and verify
 
-On macOS, use Apple's native `container` tooling or Colima, per Niklas's preference. For Colima, start its Docker runtime and verify the selected Docker context and `docker info`. Do not start a different installed runtime merely because it is the current Docker context. Dagger's [0.21 Apple Container guide](https://docs.dagger.io/0.21/reference/container-runtimes/apple-container/) labels support experimental; test the chosen engine with the pinned Dagger release.
+On macOS, try **Kiri** first (`docker --context kiri` or `DOCKER_HOST=unix://$HOME/.kiri/run/docker.sock`), with **OrbStack** (context `orbstack`) as the fallback if Kiri hits compatibility issues with the pinned Dagger release, per Niklas's preference (2026-12-03). Verify the selected Docker context and `docker info` before blaming module code; images and Dagger engine caches are separate per runtime. Do not start or install an unrelated runtime merely because it happens to be installed.
 
 Reuse existing native check/build tasks inside a pinned container. Keep provider YAML limited to checkout, installing the pinned Dagger CLI, and calling the pipeline. Add a mise shortcut for the same local invocation. Declare the container-engine prerequisite and verify connectivity before blaming module code.
 

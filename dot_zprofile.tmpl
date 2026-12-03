@@ -16,6 +16,7 @@ path=(
   $HOME/.cargo/bin $HOME/.bun/bin $HOME/go/bin  # language toolchains
   /opt/homebrew/bin /opt/homebrew/sbin
   $path
+  $HOME/.kiri/bin                               # Kiri CLI (appended so existing docker keeps precedence)
 )
 
 export LIBRARY_PATH="${LIBRARY_PATH:+$LIBRARY_PATH:}/opt/homebrew/lib/gcc/current"

@@ -9,6 +9,7 @@ tap "openclaw/tap" # https://github.com/openclaw/homebrew-tap
 tap "niklas-heer/tap" # https://github.com/niklas-heer/homebrew-tap
 tap "nur-taskrunner/homebrew", "https://github.com/nur-taskrunner/homebrew.git" # https://github.com/nur-taskrunner/homebrew
 tap "satococoa/tap" # https://github.com/satococoa/homebrew-tap
+tap "libracoder/kiri" # https://github.com/libracoder/homebrew-kiri
 
 # Basics
 brew "git"
@@ -70,6 +71,7 @@ cask "betterdisplay" # be able to set the right resulotion for every display
 cask "rocket" # slack like emojis everywhere
 cask "mouseless" # vim-like and keyboard focused navigation
 cask "claude-code@latest" # Claude Code AI CLI app (frequent updates)
+cask "kiri" # lightweight Rust container runtime (try first; OrbStack fallback)
 
 # Fonts
 # TODO: Add MonoLisa as my main font
