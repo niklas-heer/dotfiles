@@ -1,0 +1,4 @@
+interface:
+  display_name: "Human Writing"
+  short_description: "Write clear, grounded, natural prose for human readers and learn from corrections"
+  default_prompt: "Use $human-writing to review and tighten this text for human clarity, reader context, and natural tone."

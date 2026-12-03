@@ -1,5 +1,7 @@
 For development work, read `~/.agents/skills/niklas-preferences/SKILL.md` and only its relevant topic references before making repository, tooling, Rust, testing, or decision-record choices. Revisit its Git guidance before finishing repository changes. Keep detailed preferences in that skill rather than expanding this instruction file.
 
+When writing to or for a human (thread replies, chat/email drafts, PR descriptions, docs, or guides), apply `~/.agents/skills/human-writing/SKILL.md`: ground terms in the reader's context, put the main point first, write short active sentences, and avoid em-dashes and AI clichés. Read the full skill and its `references/lessons.md` before drafting any message to another person, document, PR, or long explanation, and record lasting writing corrections back into `references/lessons.md`.
+
 When work or conversation reveals a reusable fact or establishes a lasting decision, use `~/.agents/skills/capture-knowledge/SKILL.md` to preserve it at a natural checkpoint without waiting for a separate request to remember it.
 
 For a quick, bounded semantic judgment that could inform the next step, consider `~/.agents/skills/jev-oracle/SKILL.md`; skip the oracle when direct evidence or deterministic checks already answer the question.
