@@ -14,6 +14,7 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 - **Apply ASD-STE100 clarity principles.** Short active sentences, one main thought per sentence, plain everyday words, and consistent naming (one term per concept) make technical and casual messages dramatically easier to read, especially for non-native English recipients.
 - **No bold headers in chat drafts (WhatsApp/Slack).** Use plain conversational lead-ins (`On X:`, `About Y:`) and short paragraphs instead of `**Heading:**` blocks, and avoid heavy English idioms (*"swing it"*, *"mileage"*, *"rock solid"*).
 - **Normal headings over cute ones.** Prefer *"Summary"*, *"Important files"*, *"Rules"* over *"The short version"* or *"Files worth knowing"*.
+- **Match casual peer-sync tone in internal meeting docs.** Skip bold `**Topic:**` prefixes on bullets and dense status-report phrasing (they read sterile and AI-generated). Write light, conversational first-person bullets matching prior entries, and use native Google Docs Date chips (`@Dec 11, 2026`) for dates.
 
 ## 2026-12-16 (GitHub profile)
 
