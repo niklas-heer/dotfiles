@@ -16,11 +16,20 @@ path=(
   $HOME/.cargo/bin $HOME/.bun/bin $HOME/go/bin  # language toolchains
   /opt/homebrew/bin /opt/homebrew/sbin
   $path
+  $HOME/.kiri/bin                               # Kiri CLI (appended so existing docker keeps precedence)
 )
 
 export LIBRARY_PATH="${LIBRARY_PATH:+$LIBRARY_PATH:}/opt/homebrew/lib/gcc/current"
 export EDITOR=nvim
 export VISUAL=nvim
+
+# Point SSH_AUTH_SOCK (and launchd for GUI daemons like Kiri) at 1Password's SSH agent.
+if [[ -S "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" ]]; then
+  export SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+  if [[ "$(/bin/launchctl getenv SSH_AUTH_SOCK 2>/dev/null)" != "$SSH_AUTH_SOCK" ]]; then
+    /bin/launchctl setenv SSH_AUTH_SOCK "$SSH_AUTH_SOCK"
+  fi
+fi
 {{- if stat (joinPath .chezmoi.homeDir ".orbstack/shell/init.zsh") }}
 
 # Added by OrbStack: command-line tools and integration

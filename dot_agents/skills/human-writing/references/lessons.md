@@ -1,0 +1,16 @@
+# Human Writing Lessons Log
+
+Living log of Niklas's concrete writing preferences and corrections. Keep entries dated, short, and actionable; consolidate or prune superseded items so every agent can scan this file in seconds.
+
+## 2026-09-21 (Blog posts & long-form prose — carried over from `blog-writing` / `launch-post`)
+
+- **No em-dashes (`—`).** Niklas immediately reads em-dashes as AI-generated prose. Use periods, commas, colons, or parentheses instead.
+- **No thesis headings or balanced antitheses.** Avoid headings like *"X does not mean Y"*, two-fragment titles with a period, one-sentence epigram closers, and *"It's not X, it's Y"* contrasts.
+- **Plain first person, no hype.** State limits directly in first person, use natural contractions, skip hype words and excess exclamation marks, and avoid model-voice disclaimers (*"This illustrates X, not Y"*).
+
+## 2026-12-04 (Messages, docs & thread replies — WhatsApp + Em Dash video review)
+
+- **Context before polish.** Missing reader context (unexplained internal terms, abstract words like *invariants*, or references to unstated history) hurts much more than clunky phrasing. Explain terms on first use and make handoff text self-contained.
+- **Apply ASD-STE100 clarity principles.** Short active sentences, one main thought per sentence, plain everyday words, and consistent naming (one term per concept) make technical and casual messages dramatically easier to read, especially for non-native English recipients.
+- **No bold headers in chat drafts (WhatsApp/Slack).** Use plain conversational lead-ins (`On X:`, `About Y:`) and short paragraphs instead of `**Heading:**` blocks, and avoid heavy English idioms (*"swing it"*, *"mileage"*, *"rock solid"*).
+- **Normal headings over cute ones.** Prefer *"Summary"*, *"Important files"*, *"Rules"* over *"The short version"* or *"Files worth knowing"*.
