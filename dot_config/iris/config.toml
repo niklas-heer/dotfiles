@@ -40,7 +40,7 @@ cobra-probe-enabled = true
 
 # what navigate-up/navigate-down do while the menu is closed:
 # "history" = browse iris history, "shell" = leave the key to the shell (e.g. atuin)
-navigate-closed = "history"
+navigate-closed = "shell"
 
 [ui]
 # visual style: "modern" (icons, category pills, shortcut footer) or "classic" (minimalist, centered number, no icons)
