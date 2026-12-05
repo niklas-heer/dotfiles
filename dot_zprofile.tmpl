@@ -43,7 +43,8 @@ source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 typeset -g _ZSH_PROFILE_LOADED=1
 
 # Omarchy environment (OMARCHY_PATH, mise shims, agent account dispatchers, ROCm).
-if [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
+# Skip if UWSM already exported OMARCHY_PATH to save ~5ms per window.
+if [[ -z "${OMARCHY_PATH:-}" && -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
   emulate sh -c 'source /usr/share/omarchy/default/bash/env-bootstrap'
 fi
 

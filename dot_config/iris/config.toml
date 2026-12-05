@@ -13,8 +13,8 @@ shell = "zsh"
 shell-login = true
 
 # startup mode: "last", "spec", "history"
-# "last" = remember last mode used
-mode = "last"
+# "history" gives history on Up and still merges CLI specs while typing
+mode = "history"
 
 # enable debug logging
 debug = false
@@ -40,7 +40,7 @@ cobra-probe-enabled = true
 
 # what navigate-up/navigate-down do while the menu is closed:
 # "history" = browse iris history, "shell" = leave the key to the shell (e.g. atuin)
-navigate-closed = "shell"
+navigate-closed = "history"
 
 [ui]
 # visual style: "modern" (icons, category pills, shortcut footer) or "classic" (minimalist, centered number, no icons)

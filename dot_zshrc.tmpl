@@ -21,7 +21,12 @@ zsh-init-cache() {
   local name=$1; shift
   local bin=${commands[$1]}
   [[ -n $bin ]] || return 0
-  local cache=$ZSH_INIT_CACHE_DIR/$name.zsh key="# ${bin:A}" first=
+  local cache=$ZSH_INIT_CACHE_DIR/$name.zsh
+  if [[ -f "$cache.zwc" && ! "$bin" -nt "$cache" ]]; then
+    source "$cache"
+    return 0
+  fi
+  local key="# ${bin:A}" first=
   [[ -s $cache ]] && read -r first < "$cache"
   if [[ $first != $key || $bin -nt $cache ]]; then
     mkdir -p "$ZSH_INIT_CACHE_DIR"
@@ -33,9 +38,8 @@ zsh-init-cache() {
   source "$cache"
 }
 
-# Persistent Zsh history (also powers Up/Down when the IRIS menu is closed)
-HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/history"
-[[ -d "${HISTFILE:h}" ]] || mkdir -p "${HISTFILE:h}"
+# Persistent Zsh history (uses ~/.zsh_history so IRIS discovers it automatically)
+HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
 SAVEHIST=50000
 setopt APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS
@@ -79,8 +83,14 @@ zsh-init-cache oh-my-posh oh-my-posh init zsh --config ~/.nheer.omp.yaml --print
 
 zsh-init-cache zoxide zoxide init zsh
 zsh-init-cache wtp wtp shell-init zsh
-# repot owns repository navigation and follows successful directory handoffs.
-zsh-init-cache repot repot shell-init zsh
+# repot owns repository navigation; track visited dirs asynchronously on chpwd
+# instead of blocking shell startup with a synchronous `repot visit` subprocess.
+zsh-init-cache repot repot shell-init zsh --no-track
+if (( $+commands[repot] )); then
+  __repot_visit_async() { (command repot visit -- "$PWD" >/dev/null 2>&1 &!) }
+  autoload -Uz add-zsh-hook
+  add-zsh-hook chpwd __repot_visit_async
+fi
 # television: Ctrl-T picks from channels, Ctrl-R replaces history search outside IRIS.
 zsh-init-cache tv tv init zsh
 

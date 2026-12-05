@@ -62,5 +62,6 @@ install_monolisa_fonts.sh
 Omarchyfile
 2-omarchy-pkgs.sh
 .agents/AGENTS.md
+.config/fastfetch/**
 .config/uwsm/**
 {{- end }}
