@@ -12,7 +12,7 @@ config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
 # Shell
 {{- if lookPath "iris" }}
-command = {{ lookPath "iris" }}
+command = {{ lookPath "iris" }} -s zsh --shell-login
 {{- else }}
 command = /usr/bin/zsh
 {{- end }}
