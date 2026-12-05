@@ -11,8 +11,16 @@ keybind = shift+enter=text:\x1b\r
 config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
 # Shell
+{{- if lookPath "iris" }}
+command = {{ lookPath "iris" }}
+{{- else }}
 command = /usr/bin/zsh
+{{- end }}
 shell-integration = zsh
+
+# Keep daemon warm so Super+Return opens windows near-instantly
+gtk-single-instance = true
+quit-after-last-window-closed = false
 
 # Font
 font-family = "JetBrainsMono Nerd Font"
