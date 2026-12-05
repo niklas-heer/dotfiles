@@ -13,14 +13,15 @@ curated claude-code      # Claude Code CLI
 curated openai-codex     # OpenAI Codex CLI
 curated antigravity-cli  # Antigravity CLI
 
-# Shell (zsh, prompt, completions, fuzzy pickers)
+# Shell (zsh, IRIS autocomplete, prompt, listings, fuzzy pickers)
 pkg zsh                  # Zsh shell
-pkg zsh-autocomplete     # Real-time type-ahead completion for zsh
-pkg atuin                # Shell history search
+pkg eza                  # Modern ls replacement (Omarchy ls/lt aliases)
+pkg atuin                # Shell history database
 pkg television           # General purpose fuzzy finder (tv)
 pkg zoxide               # Smarter cd
+aur iris-autocomplete-bin # IDE-style real-time TTY autocomplete (IRIS)
 aur oh-my-posh-bin       # Prompt theme engine (~/.nheer.omp.yaml)
-aur carapace-bin         # Multi-shell CLI completions
+aur carapace-bin         # Fallback multi-shell CLI completions (outside IRIS)
 
 # Pacman packages (Arch extra, Omarchy, and [nheer] repo)
 pkg chezmoi              # Dotfile manager

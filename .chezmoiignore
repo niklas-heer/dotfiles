@@ -50,8 +50,7 @@ install_monolisa_fonts.sh
 {{- end }}
 
 {{- if eq $variant "linux-omarchy" }}
-# Omarchy manages terminal/editor theming and symlinks agent instruction files to ~/.agents/AGENTS.md
-.config/ghostty/**
+# Omarchy manages editor theming and symlinks agent instruction files to ~/.agents/AGENTS.md
 .config/zed/**
 .claude/CLAUDE.md
 .codex/AGENTS.md
