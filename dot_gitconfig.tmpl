@@ -23,7 +23,9 @@
     default = simple
 
 [core]
+{{- if eq .chezmoi.os "darwin" }}
     editor = zed
+{{- end }}
     autocrlf = input
     excludesfile = ~/.gitignore_global
 
@@ -40,9 +42,13 @@
 [ghq]
     root = ~/Projects
 
+{{ $gh := "/usr/bin/gh" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $gh = "/opt/homebrew/bin/gh" -}}
+{{- end -}}
 [credential "https://github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !{{ $gh }} auth git-credential
 [credential "https://gist.github.com"]
 	helper =
-	helper = !/opt/homebrew/bin/gh auth git-credential
+	helper = !{{ $gh }} auth git-credential

@@ -1,3 +1,17 @@
+{{- $variant := default "" (index . "variant") -}}
+{{- if not $variant -}}
+{{-   $osReleaseID := "" -}}
+{{-   if hasKey .chezmoi "osRelease" -}}
+{{-     $osReleaseID = get .chezmoi.osRelease "id" | default "" -}}
+{{-   end -}}
+{{-   if eq .chezmoi.os "darwin" -}}
+{{-     $variant = "macos" -}}
+{{-   else if and (eq .chezmoi.os "linux") (eq $osReleaseID "omarchy") -}}
+{{-     $variant = "linux-omarchy" -}}
+{{-   else -}}
+{{-     $variant = "linux" -}}
+{{-   end -}}
+{{- end -}}
 # https://www.chezmoi.io/reference/special-files/chezmoiignore/
 README.md
 decisions/**
@@ -11,3 +25,46 @@ tools/**
 CLAUDE.md
 LICENSE
 todo.md
+
+{{- if ne $variant "macos" }}
+# macOS-only files, configs, and setup scripts
+Brewfile
+Bunfile
+Gofile
+Library/**
+.hammerspoon/**
+.config/keywink/**
+.config/otty/**
+.config/zsh/**
+.bin/resolve-crashguard
+.bin/setup-keywink-shortcuts
+.zprofile
+.zshenv
+.zshrc
+.nheer.omp.yaml
+bin
+bin/**
+1-mac-prep.sh
+install_monolisa_fonts.sh
+2-mac-brew.sh
+3-bun-globals.sh
+4-dev-tools-bun-install.sh
+5-go-globals.sh
+6-cpuflight-agent.sh
+7-resolve-crashguard-agent.sh
+{{- end }}
+
+{{- if eq $variant "linux-omarchy" }}
+# Omarchy manages terminal/editor theming and symlinks agent instruction files to ~/.agents/AGENTS.md
+.config/ghostty/**
+.config/zed/**
+.claude/CLAUDE.md
+.codex/AGENTS.md
+.pi/agent/AGENTS.md
+{{- end }}
+
+{{- if ne $variant "linux-omarchy" }}
+# Omarchy-only targets
+.agents/AGENTS.md
+.config/uwsm/**
+{{- end }}

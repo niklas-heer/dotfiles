@@ -1,0 +1,16 @@
+{{- $osReleaseID := "" -}}
+{{- if hasKey .chezmoi "osRelease" -}}
+{{-   $osReleaseID = get .chezmoi.osRelease "id" | default "" -}}
+{{- end -}}
+{{- $variant := "linux" -}}
+{{- if eq .chezmoi.os "darwin" -}}
+{{-   $variant = "macos" -}}
+{{- else if and (eq .chezmoi.os "linux") (eq $osReleaseID "omarchy") -}}
+{{-   $variant = "linux-omarchy" -}}
+{{- end -}}
+
+[data]
+  variant = {{ $variant | quote }}
+  is_macos = {{ eq $variant "macos" }}
+  is_linux = {{ eq .chezmoi.os "linux" }}
+  is_omarchy = {{ eq $variant "linux-omarchy" }}

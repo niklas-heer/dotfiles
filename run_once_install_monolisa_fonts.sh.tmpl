@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-
+{{ if eq .chezmoi.os "darwin" }}
 FONT_DIR="$HOME/Library/Fonts"
 mkdir -p "$FONT_DIR"
 
@@ -25,3 +25,4 @@ else
 fi
 
 echo "Done installing MonoLisa fonts."
+{{ end }}

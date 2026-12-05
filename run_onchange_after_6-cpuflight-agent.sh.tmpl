@@ -1,4 +1,5 @@
 #!/bin/bash
+{{ if eq .chezmoi.os "darwin" }}
 # Builds the cpuflight recorder and reloads it whenever it or its service changes.
 # service hash: {{ include "private_Library/LaunchAgents/com.niklasheer.cpuflight.plist.tmpl" | sha256sum }}
 # source hash: {{ range (glob (joinPath .chezmoi.sourceDir "tools/cpuflight/*")) }}{{ include . | sha256sum }} {{ end }}
@@ -16,3 +17,4 @@ mv -f "$binary.new" "$binary"
 
 launchctl bootout "$domain/$label" 2>/dev/null || true
 launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/$label.plist"
+{{ end }}

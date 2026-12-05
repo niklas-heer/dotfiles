@@ -1,4 +1,5 @@
 #!/bin/bash
+{{ if eq .chezmoi.os "darwin" }}
 # Reloads the Resolve crash-reporter guard whenever it or its service changes.
 # service hash: {{ include "private_Library/LaunchAgents/com.niklasheer.resolve-crashguard.plist.tmpl" | sha256sum }}
 # script hash: {{ include "dot_bin/executable_resolve-crashguard" | sha256sum }}
@@ -9,3 +10,4 @@ label="com.niklasheer.resolve-crashguard"
 
 launchctl bootout "$domain/$label" 2>/dev/null || true
 launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/$label.plist"
+{{ end }}

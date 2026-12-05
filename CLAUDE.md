@@ -1,6 +1,10 @@
 # Claude Code Guidelines
 
-This is a chezmoi-managed dotfiles repository for macOS.
+This is a chezmoi-managed dotfiles repository supporting macOS (`macos`) and Linux/Omarchy (`linux-omarchy`) variants.
+
+## Machine Variants
+
+`.chezmoi.toml.tmpl` detects the machine variant automatically (`macos`, `linux-omarchy`, or `linux`) and exposes `variant`, `is_macos`, `is_linux`, and `is_omarchy` in template data. `.chezmoiignore` uses that variant to skip macOS-only configs/scripts on Linux and preserve Omarchy-managed files (Ghostty, Zed, and agent instruction symlinks pointing to `~/.agents/AGENTS.md`) on Omarchy.
 
 ## Repository Structure
 
