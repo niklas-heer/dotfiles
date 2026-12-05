@@ -65,7 +65,11 @@ fi
 
 if (( ${#aur_missing[@]} > 0 )); then
   if omarchy pkg aur accessible; then
-    omarchy pkg aur add "${aur_missing[@]}"
+    if [[ -t 0 ]]; then
+      omarchy pkg aur add "${aur_missing[@]}"
+    else
+      yay -S --noconfirm --needed --sudo pkexec -- "${aur_missing[@]}"
+    fi
   else
     echo "Omarchyfile: AUR is currently unreachable; skipping: ${aur_missing[*]}" >&2
     exit 1

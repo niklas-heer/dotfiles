@@ -1,3 +1,4 @@
+{{- if eq .chezmoi.os "darwin" -}}
 # Login-shell environment. Ghostty, cmux, Zed and Terminal start login shells,
 # so PATH and exported variables are set once here; ~/.zshrc only configures
 # the interactive session. macOS runs path_helper from /etc/zprofile before
@@ -35,4 +36,30 @@ fi
 # Added by OrbStack: command-line tools and integration
 # This won't be added again if you remove it.
 source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+{{- end }}
+{{- else -}}
+# Login-shell environment. Terminals start login shells, so PATH and exported
+# variables are set once here; ~/.zshrc only configures the interactive session.
+typeset -g _ZSH_PROFILE_LOADED=1
+
+# Omarchy environment (OMARCHY_PATH, mise shims, agent account dispatchers, ROCm).
+if [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]]; then
+  emulate sh -c 'source /usr/share/omarchy/default/bash/env-bootstrap'
+fi
+
+typeset -U path
+path=(
+  $HOME/.bin $HOME/bin                          # chezmoi-managed scripts
+  $HOME/.local/bin                              # ardia CLI, uv, pipx and t3 installs
+  $HOME/.cargo/bin $HOME/.bun/bin $HOME/go/bin  # language toolchains
+  $path
+)
+
+export EDITOR="${EDITOR:-nvim}"
+export VISUAL="${VISUAL:-$EDITOR}"
+
+# Point SSH_AUTH_SOCK at 1Password's SSH agent when available.
+if [[ -S "$HOME/.1password/agent.sock" ]]; then
+  export SSH_AUTH_SOCK="$HOME/.1password/agent.sock"
+fi
 {{- end }}

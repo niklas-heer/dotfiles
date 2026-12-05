@@ -35,13 +35,8 @@ Library/**
 .hammerspoon/**
 .config/keywink/**
 .config/otty/**
-.config/zsh/**
 .bin/resolve-crashguard
 .bin/setup-keywink-shortcuts
-.zprofile
-.zshenv
-.zshrc
-.nheer.omp.yaml
 bin
 bin/**
 1-mac-prep.sh

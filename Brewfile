@@ -66,6 +66,7 @@ cask "amethyst" # tiling window manager similar to xmonad
 cask "spotify" # music streaming app of choice
 cask "protonvpn" # VPN of choice
 cask "orion" # alternative battery-saving browser
+cask "ardia" # Chromium-based browser with Arc sidebar and agent CLI
 cask "betterdisplay" # be able to set the right resulotion for every display
 cask "rocket" # slack like emojis everywhere
 cask "mouseless" # vim-like and keyboard focused navigation

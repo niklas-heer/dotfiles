@@ -3,6 +3,7 @@
 # snippet are cached to a file instead of being run at every prompt.
 
 # A non-login shell started from a bare environment still needs ~/.zprofile.
+{{- if eq .chezmoi.os "darwin" }}
 (( $path[(I)/opt/homebrew/bin] )) || source ~/.zprofile
 
 fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
@@ -11,6 +12,20 @@ fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 # Its recent-dirs history lives in a folder it never creates itself.
 mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/zsh"
 source /opt/homebrew/share/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+{{- else }}
+(( $+_ZSH_PROFILE_LOADED )) || source ~/.zprofile
+
+fpath=(/usr/share/zsh/site-functions $fpath)
+
+# zsh-autocomplete runs compinit and must load before anything calls compdef.
+# Its recent-dirs history lives in a folder it never creates itself.
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/zsh"
+if [[ -r /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh ]]; then
+  source /usr/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh
+else
+  autoload -Uz compinit && compinit
+fi
+{{- end }}
 
 # IDE-style menu, in the spirit of inshellisense: a compact list with
 # descriptions appears as you type, Tab inserts the top match, arrows enter the

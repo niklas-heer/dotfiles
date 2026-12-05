@@ -37,7 +37,7 @@ chezmoi init --apply niklas-heer
 | Variant | Package manifest | Shell & terminal | Agent instructions |
 | --- | --- | --- | --- |
 | `macos` | [`Brewfile`](Brewfile), [`Bunfile`](Bunfile), [`Gofile`](Gofile) | Zsh (`~/.zprofile`, `~/.zshrc`) + Ghostty | Per-agent files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, etc.) |
-| `linux-omarchy` | [`Omarchyfile`](Omarchyfile) | Managed by Omarchy (Bash + Ghostty live theme) | Single-source `~/.agents/AGENTS.md` (preserving Omarchy's symlinks) |
+| `linux-omarchy` | [`Omarchyfile`](Omarchyfile) | Zsh (`~/.zprofile`, `~/.zshrc`, `oh-my-posh`) + Omarchy-managed Ghostty live theme | Single-source `~/.agents/AGENTS.md` (preserving Omarchy's symlinks) |
 
 `Omarchyfile` mirrors `Brewfile` for Omarchy machines. Each line declares `<kind> <package>`:
 - `curated <pkg>` installs an Omarchy curated CLI via `omarchy-pkg-add-curated`.
@@ -60,11 +60,11 @@ When `Omarchyfile` changes, `chezmoi apply` installs only the packages that are 
 * [chezmoi](https://www.chezmoi.io/) keeps the dotfiles in sync across machines
 * [Homebrew](https://brew.sh) installs macOS packages via `Brewfile`
 * [Omarchy](https://omarchy.org/) and `pacman` install Linux packages via `Omarchyfile`
-* [zsh](https://www.zsh.org/) is the macOS shell, enhanced with cached tool completions
+* [zsh](https://www.zsh.org/) is the interactive shell on both macOS and Omarchy Linux, enhanced with cached tool completions
 
 ## Git repositories
 
-[repot](https://github.com/niklas-heer/repot) is installed via `Brewfile` on macOS and `Omarchyfile` on Omarchy Linux. On macOS, Zsh loads its directory-handoff wrapper so these work in the shell:
+[repot](https://github.com/niklas-heer/repot) is installed via `Brewfile` on macOS and `Omarchyfile` on Omarchy Linux. Zsh loads its directory-handoff wrapper on both variants, so these work in the shell:
 
 ```sh
 rcd                          # built-in repository picker (also aliased as `repo`)
@@ -77,15 +77,14 @@ repot sync --dry-run          # preview safe updates
 Existing `ghq.root` Git configuration determines repository locations on both variants.
 The older `np` helper remains available and uses `repot root`.
 
-## Shell startup (macOS)
+## Shell startup
 
-Zsh is the only shell on macOS. `~/.zprofile` sets PATH and environment once per login
-shell, and `~/.zshrc` sources each tool's `init zsh` output from
+Zsh is used on both variants (`~/.zprofile` adapts PATH and environment per OS, sourcing Omarchy's `env-bootstrap` on Linux and inlining Homebrew on macOS). `~/.zshrc` sources each tool's `init zsh` output from
 `~/.cache/zsh/init/` instead of running the tool. A cache entry is rebuilt when
-the tool's Homebrew path or binary changes; delete the directory to force it.
+the tool's resolved path or binary changes; delete the directory to force it.
 Helpers such as `np`, `nht` and `homelab-*` are autoloaded from
-`~/.config/zsh/functions/` on first use. Ghostty and cmux share
-`~/.config/ghostty/config`.
+`~/.config/zsh/functions/` on first use. On macOS, Ghostty and cmux share
+`~/.config/ghostty/config`; on Omarchy, Ghostty stays managed by Omarchy for live theming.
 
 ## Post tasks (macOS)
 Some tasks cannot be automated after install:

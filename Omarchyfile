@@ -13,11 +13,18 @@ curated claude-code      # Claude Code CLI
 curated openai-codex     # OpenAI Codex CLI
 curated antigravity-cli  # Antigravity CLI
 
-# Pacman packages (Arch extra, Omarchy, and nheer repo)
+# Shell (zsh, prompt, completions, fuzzy pickers)
+pkg zsh                  # Zsh shell
+pkg zsh-autocomplete     # Real-time type-ahead completion for zsh
+pkg atuin                # Shell history search
+pkg television           # General purpose fuzzy finder (tv)
+pkg zoxide               # Smarter cd
+aur oh-my-posh-bin       # Prompt theme engine (~/.nheer.omp.yaml)
+aur carapace-bin         # Multi-shell CLI completions
+
+# Pacman packages (Arch extra, Omarchy, and [nheer] repo)
 pkg chezmoi              # Dotfile manager
 pkg repot                # Git repository manager ([nheer] repo)
+pkg ardia-bin            # Ardia browser ([nheer] repo)
 pkg 1password            # 1Password desktop app
 pkg 1password-cli        # 1Password CLI (op)
-
-# AUR packages
-aur ardia-bin            # Ardia browser
