@@ -2,35 +2,69 @@
 
 ![Terminal](https://raw.github.com/niklas-heer/dotfiles/main/.github/img/2025-02-13_terminal.png "Ghostty & Zsh")
 
-Install [`chezmoi`](https://www.chezmoi.io/) with:
+Dotfiles managed with [`chezmoi`](https://www.chezmoi.io/) for two machine variants: **macOS** (`macos`) and **Omarchy Linux** (`linux-omarchy`).
+
+`.chezmoi.toml.tmpl` detects the variant automatically during `chezmoi init` (with no interactive prompts). `.chezmoiignore` skips macOS-only configs and scripts on Linux and leaves Omarchy-managed files untouched on Omarchy.
+
+## Setup
+
+### macOS
+
+Install [`chezmoi`](https://www.chezmoi.io/):
 ```bash
 sh -c "$(curl -fsLS get.chezmoi.io)" -- -b $HOME/bin
 ```
-> [!NOTE]
-> You'll find the repo cloned to `~/.local/share/chezmoi`
 
-Install and apply configuration with:
+Initialize and apply:
 ```bash
 export GITHUB_USERNAME=niklas-heer
 $HOME/bin/chezmoi init --apply --ssh $GITHUB_USERNAME
 ```
-<!-- https://github.com/orgs/community/discussions/16925 -->
+
+### Omarchy Linux
+
+Install [`chezmoi`](https://www.chezmoi.io/) from Arch's `extra` repo, then initialize and apply:
+```bash
+omarchy pkg add chezmoi
+chezmoi init --apply niklas-heer
+```
+
 > [!NOTE]
-> The scripts are run in alphabetical order.
+> The repository clones to `~/.local/share/chezmoi`, and `run_*` scripts run in alphabetical order.
+
+## Machine variants
+
+| Variant | Package manifest | Shell & terminal | Agent instructions |
+| --- | --- | --- | --- |
+| `macos` | [`Brewfile`](Brewfile), [`Bunfile`](Bunfile), [`Gofile`](Gofile) | Zsh (`~/.zprofile`, `~/.zshrc`) + Ghostty | Per-agent files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, etc.) |
+| `linux-omarchy` | [`Omarchyfile`](Omarchyfile) | Managed by Omarchy (Bash + Ghostty live theme) | Single-source `~/.agents/AGENTS.md` (preserving Omarchy's symlinks) |
+
+`Omarchyfile` mirrors `Brewfile` for Omarchy machines. Each line declares `<kind> <package>`:
+- `curated <pkg>` installs an Omarchy curated CLI via `omarchy-pkg-add-curated`.
+- `pkg <pkg>` installs an Arch, Omarchy, or custom pacman repo package via `omarchy pkg add`.
+- `aur <pkg>` installs an AUR package via `omarchy pkg aur add`.
+
+When `Omarchyfile` changes, `chezmoi apply` installs only the packages that are not already present.
 
 ## Requirements
-* MacOS 15 (Sequoia) or higher
+
+### macOS
+* macOS 15 (Sequoia) or higher
 * [1Password and SSH-Agent setup](https://developer.1password.com/docs/ssh/agent/)
 
+### Omarchy Linux
+* Omarchy Linux (detected via `ID=omarchy` in `/etc/os-release`)
+* Optional: `[nheer]` pacman repo configured in `/etc/pacman.conf` for packages like `repot`
+
 ## Used technology
-* [chezmoi](https://www.chezmoi.io/) - keeps the dotfiles in sync and secure
-* [homebrew](https://brew.sh) - installs mac applications
-* [zsh](https://www.zsh.org/) - the macOS-native shell, enhanced with real-time completions
+* [chezmoi](https://www.chezmoi.io/) keeps the dotfiles in sync across machines
+* [Homebrew](https://brew.sh) installs macOS packages via `Brewfile`
+* [Omarchy](https://omarchy.org/) and `pacman` install Linux packages via `Omarchyfile`
+* [zsh](https://www.zsh.org/) is the macOS shell, enhanced with cached tool completions
 
 ## Git repositories
 
-[repot](https://github.com/niklas-heer/repot) is installed by the Brewfile. Zsh loads
-its directory-handoff wrapper, so these work in the shell:
+[repot](https://github.com/niklas-heer/repot) is installed via `Brewfile` on macOS and `Omarchyfile` on Omarchy Linux. On macOS, Zsh loads its directory-handoff wrapper so these work in the shell:
 
 ```sh
 rcd                          # built-in repository picker (also aliased as `repo`)
@@ -40,12 +74,12 @@ repot status --no-fetch       # inspect local state without fetching
 repot sync --dry-run          # preview safe updates
 ```
 
-Existing `ghq.root` Git configuration still determines repository locations.
+Existing `ghq.root` Git configuration determines repository locations on both variants.
 The older `np` helper remains available and uses `repot root`.
 
-## Shell startup
+## Shell startup (macOS)
 
-Zsh is the only shell. `~/.zprofile` sets PATH and environment once per login
+Zsh is the only shell on macOS. `~/.zprofile` sets PATH and environment once per login
 shell, and `~/.zshrc` sources each tool's `init zsh` output from
 `~/.cache/zsh/init/` instead of running the tool. A cache entry is rebuilt when
 the tool's Homebrew path or binary changes; delete the directory to force it.
@@ -53,18 +87,16 @@ Helpers such as `np`, `nht` and `homelab-*` are autoloaded from
 `~/.config/zsh/functions/` on first use. Ghostty and cmux share
 `~/.config/ghostty/config`.
 
-## Post tasks
-There are some tasks after the install as they cannot be automated.
+## Post tasks (macOS)
+Some tasks cannot be automated after install:
 
 - Install SetApp apps: CleanShot X
 - Download Premium voices on macOS: "Anna (Premium)", "Jamie (Premium)"
   - https://support.apple.com/guide/mac-help/change-the-voice-your-mac-uses-to-speak-text-mchlp2290/mac
 
 ## Project decision log
-I want to document my decisions for me so I don't forget and potentially for you so you understand why I use one tool or another or why I remove stuff from time to time.
-
-The records live in [`decisions/`](decisions/) as [vrdx](https://github.com/niklas-heer/vrdx)
-decision records: one Markdown file each, with TOML metadata between `+++` lines.
+Decisions live in [`decisions/`](decisions/) as [vrdx](https://github.com/niklas-heer/vrdx)
+records: one Markdown file each, with TOML metadata between `+++` lines.
 
 ```sh
 vrdx list

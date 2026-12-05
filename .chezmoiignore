@@ -65,6 +65,8 @@ install_monolisa_fonts.sh
 
 {{- if ne $variant "linux-omarchy" }}
 # Omarchy-only targets
+Omarchyfile
+2-omarchy-pkgs.sh
 .agents/AGENTS.md
 .config/uwsm/**
 {{- end }}

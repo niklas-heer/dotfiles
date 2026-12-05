@@ -13,7 +13,8 @@ This is a chezmoi-managed dotfiles repository supporting macOS (`macos`) and Lin
 - `run_once_*` → scripts that run once during setup
 - `run_onchange_*` → scripts that run when their content changes
 - `*.tmpl` → chezmoi templates (use `{{ }}` for variables)
-- `Brewfile` → Homebrew packages to install
+- `Brewfile` → Homebrew packages to install on macOS
+- `Omarchyfile` → declarative packages (`curated`, `pkg`, `aur`) to install on Omarchy Linux
 
 ## Key Technologies
 
@@ -47,7 +48,7 @@ Run `vrdx guide` for the writing conventions. Metadata is TOML between `+++` lin
 `superseded_by`, `depends_on` and `related_to` hold full ULIDs. Keep superseded records.
 
 ### Adding New Tools
-1. Add to `Brewfile` if installable via Homebrew
+1. Add to `Brewfile` (macOS) and/or `Omarchyfile` (Omarchy Linux)
 2. Add config to appropriate `dot_config/{tool}/` directory
 3. Use `.tmpl` extension if config needs secrets (via 1Password: `{{ onepasswordDetailsFields ... }}`)
 4. Document the decision in the decision log if it's a significant choice

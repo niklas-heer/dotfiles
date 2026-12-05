@@ -1,0 +1,23 @@
+# Declarative packages for the linux-omarchy variant
+# One entry per line: <kind> <package> (comments and blank lines are ignored)
+# Kinds:
+#   curated <pkg>  Omarchy curated app via omarchy-pkg-add-curated
+#   pkg <pkg>      Arch, Omarchy, or configured pacman repo package via omarchy pkg add
+#   aur <pkg>      AUR package via omarchy pkg aur add
+# `chezmoi apply` installs any missing entries when this file changes.
+
+# Curated CLIs and coding agents
+curated github-cli       # GitHub CLI (gh)
+curated cloudflare-cli   # Cloudflare CLI (cf)
+curated claude-code      # Claude Code CLI
+curated openai-codex     # OpenAI Codex CLI
+curated antigravity-cli  # Antigravity CLI
+
+# Pacman packages (Arch extra, Omarchy, and nheer repo)
+pkg chezmoi              # Dotfile manager
+pkg repot                # Git repository manager ([nheer] repo)
+pkg 1password            # 1Password desktop app
+pkg 1password-cli        # 1Password CLI (op)
+
+# AUR packages
+aur ardia-bin            # Ardia browser
