@@ -32,15 +32,20 @@ auto-close = false
 # 0 = off, 1 = atuin history only, 2 = atuin history + default history
 atuin-history = 2
 
-# custom atuin database path (leave empty for default)
-atuin-db-path = ""
+# custom atuin database path (Atuin 18.25+ uses ~/.atuin/data/history.db; leave empty for XDG default)
+{{- $atuinDb := "" }}
+{{- $newAtuinDb := joinPath .chezmoi.homeDir ".atuin/data/history.db" }}
+{{- if stat $newAtuinDb }}
+{{-   $atuinDb = $newAtuinDb }}
+{{- end }}
+atuin-db-path = {{ $atuinDb | quote }}
 
 # probe unknown binaries with `__complete` for Cobra-based CLI suggestions.
 cobra-probe-enabled = true
 
 # what navigate-up/navigate-down do while the menu is closed:
 # "history" = browse iris history, "shell" = leave the key to the shell (e.g. atuin)
-navigate-closed = "history"
+navigate-closed = "shell"
 
 [ui]
 # visual style: "modern" (icons, category pills, shortcut footer) or "classic" (minimalist, centered number, no icons)
@@ -92,7 +97,8 @@ auto-update = 0
 extend-cd = true
 
 [keybindings]
-toggle-mode = "ctrl+r"
+# Move mode toggle off ctrl+r so Atuin receives Ctrl+R (empty falls back to ctrl+r in IRIS)
+toggle-mode = "ctrl+space"
 toggle-menu = "shift+tab"
 select = "tab"
 navigate-up = "up"

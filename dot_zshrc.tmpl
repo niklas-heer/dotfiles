@@ -22,11 +22,11 @@ zsh-init-cache() {
   local bin=${commands[$1]}
   [[ -n $bin ]] || return 0
   local cache=$ZSH_INIT_CACHE_DIR/$name.zsh
-  if [[ -f "$cache.zwc" && ! "$bin" -nt "$cache" ]]; then
+  if [[ -f "$cache.zwc" && ! "$bin" -nt "$cache" && ! ~/.zshrc -nt "$cache" ]]; then
     source "$cache"
     return 0
   fi
-  local key="# ${bin:A}" first=
+  local key="# ${bin:A} $*" first=
   [[ -s $cache ]] && read -r first < "$cache"
   if [[ $first != $key || $bin -nt $cache ]]; then
     mkdir -p "$ZSH_INIT_CACHE_DIR"
@@ -34,6 +34,8 @@ zsh-init-cache() {
     zcompile "$cache" 2>/dev/null || true
   elif [[ ! -f "$cache.zwc" || "$cache" -nt "$cache.zwc" ]]; then
     zcompile "$cache" 2>/dev/null || true
+  else
+    touch "$cache" "$cache.zwc" 2>/dev/null || true
   fi
   source "$cache"
 }
@@ -57,8 +59,8 @@ bindkey '^[OB' down-line-or-beginning-search
 # prompt/tools twice. Set IRIS_RESCUE=1 to bypass.
 zsh-init-cache iris iris init zsh
 
-# Skip compinit, carapace, atuin, and repot zsh completions when IRIS owns
-# interactive completions and history (saves ~25-30ms per window).
+# Skip compinit, carapace, and repot zsh completions when IRIS owns
+# interactive completions (saves ~25-30ms per window).
 if [[ -z "$IRIS_PID" ]]; then
   autoload -Uz compinit
   if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
@@ -69,7 +71,6 @@ if [[ -z "$IRIS_PID" ]]; then
   export CARAPACE_BRIDGES='zsh,fish,bash,inshellisense'
   zsh-init-cache carapace carapace _carapace
   compdef _git git
-  zsh-init-cache atuin atuin init zsh --disable-up-arrow --disable-ctrl-r
   zsh-init-cache repot-completions repot completions zsh
 else
   # Stub compdef so tool init snippets (e.g. tv) stay silent when compinit is skipped.
@@ -91,8 +92,10 @@ if (( $+commands[repot] )); then
   autoload -Uz add-zsh-hook
   add-zsh-hook chpwd __repot_visit_async
 fi
-# television: Ctrl-T picks from channels, Ctrl-R replaces history search outside IRIS.
+# television: Ctrl-T picks from channels (Atuin reclaims Ctrl-R right below).
 zsh-init-cache tv tv init zsh
+# Atuin: records history and owns Ctrl-R + Up (when IRIS menu is closed).
+zsh-init-cache atuin atuin init zsh
 
 # Workflow helpers (np, nht, homelab-*) are autoloaded on first use.
 fpath=(~/.config/zsh/functions $fpath)
