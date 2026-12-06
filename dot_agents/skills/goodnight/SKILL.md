@@ -30,9 +30,17 @@ Arguments are optional and in plain words: a limit (`3h`, `until 1am`), `status`
 4. Work out `--max-wait-secs`: 28800 (8 hours) by default, otherwise the requested limit in seconds from now.
 5. Start it detached, as its own shell command from the hub (substituting the platform log path and max-wait seconds):
 
-   ```sh
-   mkdir -p "$(dirname "$LOG")" && nohup target/release/t3-sleep --max-wait-secs 28800 </dev/null >>"$LOG" 2>&1 &
-   ```
+   - Linux (starts a new session so harness process-group cleanup does not kill it):
+
+     ```sh
+     mkdir -p "$(dirname "$LOG")" && setsid -f target/release/t3-sleep --max-wait-secs 28800 </dev/null >>"$LOG" 2>&1
+     ```
+
+   - macOS:
+
+     ```sh
+     nohup target/release/t3-sleep --max-wait-secs 28800 </dev/null >>"$LOG" 2>&1 &
+     ```
 
    Use this exact detached form, without `rtk` or a harness background option. The watcher must outlive this command's shell. A foreground or harness-tracked command keeps this thread busy, so the watcher would wait for itself until the limit.
 
