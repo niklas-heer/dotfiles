@@ -40,7 +40,7 @@ zsh-init-cache() {
   source "$cache"
 }
 
-# Persistent Zsh history (uses ~/.zsh_history so IRIS discovers it automatically)
+# Persistent Zsh history (seeded on startup by zdeck and shared across sessions)
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
 SAVEHIST=50000
@@ -54,14 +54,24 @@ bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
-# IRIS (IDE-style TTY autocomplete): run before heavier shell setup so an
-# outer interactive TTY shell execs directly into IRIS without initializing
-# prompt/tools twice. Set IRIS_RESCUE=1 to bypass.
-zsh-init-cache iris iris init zsh
+{{- if eq .chezmoi.os "darwin" }}
+# macOS still uses IRIS until zdeck is installed there (set IRIS_RESCUE=1 to bypass).
+if (( ! ${+__zdeck_shim_zdotdir} )); then
+  zsh-init-cache iris iris init zsh
+fi
+{{- end }}
 
-# Skip compinit, carapace, and repot zsh completions when IRIS owns
-# interactive completions (saves ~25-30ms per window).
-if [[ -z "$IRIS_PID" ]]; then
+# Completions: inside zdeck, keep fast cached compinit + repot completions for
+# Tab queries, and skip carapace's ZLE hook since zdeck calls carapace async.
+if (( ${+__zdeck_shim_zdotdir} )); then
+  autoload -Uz compinit
+  if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
+    compinit -C
+  else
+    compinit -i -D
+  fi
+  zsh-init-cache repot-completions repot completions zsh
+elif [[ -z "$IRIS_PID" ]]; then
   autoload -Uz compinit
   if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
     compinit -C
@@ -77,10 +87,13 @@ else
   compdef() { : }
 fi
 
-# Prompt
+# Prompt: zdeck draws its own inline status bar and prompt, so skip oh-my-posh
+# inside zdeck to keep window startup fast. Plain zsh (`zdeck --native`) keeps it.
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 export PYENV_VIRTUALENV_DISABLE_PROMPT=1
-zsh-init-cache oh-my-posh oh-my-posh init zsh --config ~/.nheer.omp.yaml --print
+if (( ! ${+__zdeck_shim_zdotdir} )); then
+  zsh-init-cache oh-my-posh oh-my-posh init zsh --config ~/.nheer.omp.yaml --print
+fi
 
 zsh-init-cache zoxide zoxide init zsh
 zsh-init-cache wtp wtp shell-init zsh
@@ -92,9 +105,11 @@ if (( $+commands[repot] )); then
   autoload -Uz add-zsh-hook
   add-zsh-hook chpwd __repot_visit_async
 fi
-# television: Ctrl-T picks from channels (Atuin reclaims Ctrl-R right below).
-zsh-init-cache tv tv init zsh
-# Atuin: records history and owns Ctrl-R + Up (when IRIS menu is closed).
+# television: Ctrl-T picks from channels (only needed outside zdeck's keymap).
+if (( ! ${+__zdeck_shim_zdotdir} )); then
+  zsh-init-cache tv tv init zsh
+fi
+# Atuin: records history via preexec/precmd hooks (and owns Ctrl-R outside zdeck).
 zsh-init-cache atuin atuin init zsh
 
 # Workflow helpers (np, nht, t3o, homelab-*) are autoloaded on first use.

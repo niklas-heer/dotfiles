@@ -1,0 +1,8 @@
+# zdeck configuration (https://github.com/niklas-heer/zdeck)
+# "default" uses the terminal's 16 ANSI colors, following Omarchy's live theme automatically.
+theme = "default"
+show_info_panel = true
+max_menu_rows = 8
+max_editor_lines = 8
+duration_threshold_ms = 2000
+completion_debounce_ms = 40

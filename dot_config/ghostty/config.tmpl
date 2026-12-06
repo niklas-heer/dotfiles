@@ -1,7 +1,11 @@
 {{- if eq .chezmoi.os "darwin" -}}
 # Ghostty and cmux both read this file. cmux ignores the Application Support
 # location, so this is the only Ghostty config chezmoi manages.
+{{- if lookPath "zdeck" }}
+command = {{ lookPath "zdeck" }} --login
+{{- else }}
 command = /bin/zsh
+{{- end }}
 shell-integration = zsh
 theme = tokyonight
 font-size = 15
@@ -11,8 +15,8 @@ keybind = shift+enter=text:\x1b\r
 config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 
 # Shell
-{{- if lookPath "iris" }}
-command = {{ lookPath "iris" }} -s zsh --shell-login
+{{- if lookPath "zdeck" }}
+command = {{ lookPath "zdeck" }} --login
 {{- else }}
 command = /usr/bin/zsh
 {{- end }}
