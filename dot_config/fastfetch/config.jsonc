@@ -5,159 +5,115 @@
     "source": "~/.config/fastfetch/omarchy-small.txt",
     "color": { "1": "green" },
     "padding": {
-      "top": 2,
+      "top": 3,
       "right": 3,
-      "left": 1
+      "left": 2
     }
   },
   "display": {
-    "disableLinewrap": true
+    "separator": "  ",
+    "disableLinewrap": true,
+    "percent": {
+      "type": 9
+    }
   },
   "modules": [
-    "break",
-    {
-      "type": "custom",
-      "format": "\u001b[90m┌──────────────────────Hardware──────────────────────┐"
-    },
-    {
-      "type": "host",
-      "key": " PC",
-      "keyColor": "green"
-    },
-    {
-      "type": "command",
-      "key": "│ ├",
-      "keyColor": "green",
-      "text": "omarchy-branding-about-cpu name"
-    },
-    {
-      "type": "command",
-      "key": " ",
-      "format": "{#1;32}│ │   {#}{result}",
-      "text": "omarchy-branding-about-cpu details"
-    },
-    {
-      "type": "gpu",
-      "key": "│ ├",
-      "detectionMethod": "pci",
-      "format": "{name}",
-      "keyColor": "green"
-    },
-    {
-      "type": "display",
-      "key": "│ ├󱄄",
-      "keyColor": "green"
-    },
-    {
-      "type": "disk",
-      "key": "│ ├󰋊",
-      "keyColor": "green"
-    },
-    {
-      "type": "memory",
-      "key": "└ └",
-      "keyColor": "green"
-    },
-    {
-      "type": "custom",
-      "format": "\u001b[90m└────────────────────────────────────────────────────┘"
-    },
-    "break",
-    {
-      "type": "custom",
-      "format": "\u001b[90m┌──────────────────────Software──────────────────────┐"
-    },
-    {
-      "type": "command",
-      "key": "\ue900 OS",
-      "keyColor": "blue",
-      "text": "version=$(omarchy-version) && echo \"Omarchy $version\""
-    },
-    {
-      "type": "command",
-      "key": "│ ├󰘬",
-      "keyColor": "blue",
-      "text": "omarchy-version-branch"
-    },
-    {
-      "type": "command",
-      "key": "│ ├󰔫",
-      "keyColor": "blue",
-      "text": "channel=$(omarchy-version-channel); echo \"$channel\""
-    },
     {
       "type": "title",
-      "key": "│ ├󰟀",
-      "keyColor": "blue",
-      "format": "{host-name}"
+      "key": "{#90}╭──────────────╮{#}",
+      "format": "{#1;32}{user-name}{#90}@{#1;34}{host-name}{#}"
+    },
+    {
+      "type": "command",
+      "key": "{#90}│ {#34}󰣇  OS        {#90}│{#}",
+      "text": "ver=$(omarchy-version); ch=$(omarchy-version-channel); printf 'Omarchy %s \\033[90m(%s)\\033[0m' \"$ver\" \"$ch\""
     },
     {
       "type": "kernel",
-      "key": "│ ├",
-      "keyColor": "blue"
+      "key": "{#90}│ {#34}  Kernel    {#90}│{#}",
+      "format": "{release}"
     },
     {
       "type": "wm",
-      "key": "│ ├",
-      "keyColor": "blue"
-    },
-    {
-      "type": "de",
-      "key": " DE",
-      "keyColor": "blue"
+      "key": "{#90}│ {#34}  WM        {#90}│{#}",
+      "format": "{pretty-name} {version} {#90}({protocol-name}){#}"
     },
     {
       "type": "packages",
-      "key": "│ ├󰏖",
-      "keyColor": "blue"
-    },
-    {
-      "type": "wmtheme",
-      "key": "│ ├󰉼",
-      "keyColor": "blue"
+      "key": "{#90}│ {#34}󰏖  Packages  {#90}│{#}"
     },
     {
       "type": "command",
-      "key": "│ ├󰸌",
-      "keyColor": "blue",
-      "text": "theme=$(omarchy-theme-current); echo -e \"$theme \\e[38m●\\e[37m●\\e[36m●\\e[35m●\\e[34m●\\e[33m●\\e[32m●\\e[31m●\""
+      "key": "{#90}│ {#34}󰸌  Theme     {#90}│{#}",
+      "text": "omarchy-theme-current"
     },
     {
-      "type": "terminalfont",
-      "key": "└ └",
-      "keyColor": "blue"
+      "type": "command",
+      "key": "{#90}│ {#34}  Font      {#90}│{#}",
+      "text": "omarchy-font-current"
     },
     {
       "type": "custom",
-      "format": "\u001b[90m└────────────────────────────────────────────────────┘"
+      "format": "{#90}├──────────────┤{#}"
     },
-    "break",
+    {
+      "type": "host",
+      "key": "{#90}│ {#32}  Host      {#90}│{#}",
+      "format": "{?version}{version}{?}{/version}{name}{/}"
+    },
+    {
+      "type": "cpu",
+      "key": "{#90}│ {#32}  CPU       {#90}│{#}",
+      "format": "{name} ({cores-online}) @ {freq-max}"
+    },
+    {
+      "type": "gpu",
+      "key": "{#90}│ {#32}  GPU       {#90}│{#}",
+      "detectionMethod": "pci",
+      "format": "{name}"
+    },
+    {
+      "type": "display",
+      "key": "{#90}│ {#32}󱄄  Display   {#90}│{#}",
+      "format": "{width}×{height} @ {refresh-rate}Hz {#90}· {inch}\" {type}{#}"
+    },
+    {
+      "type": "disk",
+      "key": "{#90}│ {#32}󰋊  Disk      {#90}│{#}",
+      "folders": "/",
+      "format": "{size-used} / {size-total} ({size-percentage}) {#90}· {filesystem}{#}"
+    },
+    {
+      "type": "memory",
+      "key": "{#90}│ {#32}  Memory    {#90}│{#}",
+      "format": "{used} / {total} ({percentage})"
+    },
     {
       "type": "custom",
-      "format": "\u001b[90m┌────────────────Age / Uptime / Update───────────────┐"
+      "format": "{#90}├──────────────┤{#}"
     },
     {
       "type": "command",
-      "key": "󱦟 OS Age",
-      "keyColor": "magenta",
-      "text": "days=$(( ($(date +%s) - $(stat -c %W /var/log)) / 86400 )); omarchy-i18n --count \"$days\" about.days \"$days\""
+      "key": "{#90}│ {#35}󱫐  Uptime    {#90}│{#}",
+      "text": "up=$(cut -d. -f1 /proc/uptime); d=$((up/86400)); h=$((up%86400/3600)); m=$((up%3600/60)); days=$(( ($(date +%s) - $(stat -c %W /var/log)) / 86400 )); if [ $d -gt 0 ]; then u=\"${d}d ${h}h\"; elif [ $h -gt 0 ]; then u=\"${h}h ${m}m\"; else u=\"${m}m\"; fi; [ $days -eq 1 ] && a=\"1 day\" || a=\"${days} days\"; printf '%s \\033[90m· OS age %s\\033[0m' \"$u\" \"$a\""
     },
     {
       "type": "command",
-      "key": "󱫐 Uptime",
-      "keyColor": "magenta",
-      "text": "up=$(cut -d. -f1 /proc/uptime); d=$((up / 86400)); h=$((up % 86400 / 3600)); m=$((up % 3600 / 60)); if [ \"$d\" -gt 0 ]; then omarchy-i18n agents.durationDaysHours \"$d\" \"$h\"; elif [ \"$h\" -gt 0 ]; then omarchy-i18n battery.durationHoursMinutes \"$h\" \"$m\"; else omarchy-i18n battery.durationMinutes \"$m\"; fi"
-    },
-    {
-      "type": "command",
-      "key": " Update",
-      "keyColor": "magenta",
-      "text": "updated=$(omarchy-version-pkgs); echo \"$updated\""
+      "key": "{#90}│ {#35}  Updated   {#90}│{#}",
+      "text": "upgraded=$(grep upgraded /var/log/pacman.log | tail -1 | sed -E 's/\\[([^]]+)\\].*/\\1/'); [ -n \"$upgraded\" ] && date -d \"$upgraded\" '+%d %b %Y, %H:%M'"
     },
     {
       "type": "custom",
-      "format": "\u001b[90m└────────────────────────────────────────────────────┘"
+      "format": "{#90}├──────────────┤{#}"
     },
-    "break"
+    {
+      "type": "custom",
+      "key": "{#90}│ {#37}  Palette   {#90}│{#}",
+      "format": "{#31}●  {#32}●  {#33}●  {#34}●  {#35}●  {#36}●  {#37}●  {#90}●{#}"
+    },
+    {
+      "type": "custom",
+      "format": "{#90}╰──────────────╯{#}"
+    }
   ]
 }
