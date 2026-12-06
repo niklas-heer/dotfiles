@@ -80,7 +80,7 @@ The older `np` helper remains available and uses `repot root`.
 ## Shell startup
 
 Zsh is used on both variants (`~/.zprofile` adapts PATH and environment per OS, sourcing Omarchy's `env-bootstrap` on Linux and inlining Homebrew on macOS). `~/.zshrc` autostarts [IRIS](https://github.com/versenilvis/IRIS) (`~/.config/iris/config.toml`) for live IntelliSense-style completions and ghost text, and caches each tool's `init zsh` output in `~/.cache/zsh/init/`. A cache entry is rebuilt when the tool's resolved path or binary changes; delete the directory to force a rebuild. Set `IRIS_RESCUE=1` to bypass IRIS if needed.
-Helpers such as `np`, `nht` and `homelab-*` are autoloaded from `~/.config/zsh/functions/` on first use, and `ls`/`lsa`/`lt`/`lta` use `eza` with icons and directory-first grouping. Ghostty launches Zsh on both variants: macOS uses Tokyo Night directly, while Omarchy keeps Omarchy's live theme file and `JetBrainsMono Nerd Font` (`font-size = 12.5`).
+Helpers such as `np`, `nht`, `t3o` and `homelab-*` are autoloaded from `~/.config/zsh/functions/` on first use, and `ls`/`lsa`/`lt`/`lta` use `eza` with icons and directory-first grouping. Ghostty launches Zsh on both variants: macOS uses Tokyo Night directly, while Omarchy keeps Omarchy's live theme file and `JetBrainsMono Nerd Font` (`font-size = 12.5`).
 
 ## Post tasks (macOS)
 Some tasks cannot be automated after install:

@@ -1,0 +1,140 @@
+# Add and open a project in the running T3 Code desktop app.
+# Resolves an explicit path, the current git repository root, or a repot query/picker.
+emulate -L zsh
+
+local pick=0
+local dry_run=0
+
+while (( $# > 0 )); do
+  case "$1" in
+    -h|--help)
+      cat <<'EOF'
+Usage: t3o [options] [path | query]
+
+Add and open a project in the running T3 Code desktop app.
+
+Resolution order:
+  - Explicit directory path (e.g. `.`, `./app`, `/abs/path`): open that directory
+  - No arguments inside a git repo: open the repository root
+  - Query, `-p/--pick`, or no arguments outside a git repo: resolve/pick via repot
+
+Options:
+  -p, --pick     Always pick a repository with repot (even inside a git repo)
+  -n, --dry-run  Print the `t3 app` command without running it
+  -h, --help     Show this help message
+EOF
+      return 0
+      ;;
+    -p|--pick)
+      pick=1
+      shift
+      ;;
+    -n|--dry-run)
+      dry_run=1
+      shift
+      ;;
+    --)
+      shift
+      break
+      ;;
+    -*)
+      print -u2 -- "t3o: unknown option: $1"
+      return 2
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
+
+local target=""
+local use_repot=0
+local query=""
+
+if (( pick )); then
+  use_repot=1
+  query="$*"
+elif (( $# == 0 )); then
+  if (( $+commands[git] )); then
+    target="$(command git rev-parse --show-toplevel 2>/dev/null)" || target=""
+  fi
+  if [[ -z "$target" ]]; then
+    if (( $+commands[repot] )); then
+      use_repot=1
+    else
+      target="$PWD"
+    fi
+  fi
+elif (( $# == 1 )) && [[ -d "$1" ]]; then
+  target="$1"
+elif (( $# == 1 )) && [[ "$1" == (/*|./*|../*|..|~|~/*) ]]; then
+  print -u2 -- "t3o: directory not found: $1"
+  return 1
+else
+  use_repot=1
+  query="$*"
+fi
+
+if (( use_repot )); then
+  if [[ -n "$query" && ( "$query" == "dotfiles" || "$query" == "chezmoi" ) ]] && (( $+commands[chezmoi] )); then
+    local repot_matches=""
+    if (( $+commands[repot] )); then
+      repot_matches="$(command repot list --full-path -- "$query" 2>/dev/null)"
+    fi
+    if [[ -z "$repot_matches" ]]; then
+      target="$(command chezmoi source-path 2>/dev/null)"
+    fi
+  fi
+
+  if [[ -z "$target" ]]; then
+    if (( ! $+commands[repot] )); then
+      print -u2 -- "t3o: directory not found and repot is not installed: ${query:-$PWD}"
+      return 1
+    fi
+
+    local cd_file
+    cd_file="$(mktemp "${TMPDIR:-/tmp}/t3o-repot.XXXXXXXX")" || return 1
+    local exit_code=0
+    {
+      if [[ -n "$query" ]]; then
+        REPOT_CD_FILE="$cd_file" command repot cd -- "$query"
+        exit_code=$?
+      else
+        REPOT_CD_FILE="$cd_file" command repot cd
+        exit_code=$?
+      fi
+
+      if [[ $exit_code -eq 0 && -f "$cd_file" ]]; then
+        target="$(<"$cd_file")"
+      fi
+    } always {
+      command rm -f -- "$cd_file"
+    }
+
+    if (( exit_code != 0 )); then
+      return "$exit_code"
+    fi
+    if [[ -z "$target" ]]; then
+      return 1
+    fi
+  fi
+fi
+
+if [[ ! -d "$target" ]]; then
+  print -u2 -- "t3o: directory not found: $target"
+  return 1
+fi
+
+target="${target:A}"
+
+if (( dry_run )); then
+  print -r -- "t3 app ${(q)target}"
+  return 0
+fi
+
+if (( ! $+commands[t3] )); then
+  print -u2 -- "t3o: t3 CLI not found; install from https://t3.codes/install.sh or open T3 Code"
+  return 127
+fi
+
+command t3 app "$target"
