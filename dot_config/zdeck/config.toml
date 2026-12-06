@@ -1,6 +1,9 @@
 # zdeck configuration (https://github.com/niklas-heer/zdeck)
-# "default" uses the terminal's 16 ANSI colors, following Omarchy's live theme automatically.
-theme = "default"
+# "auto" reads Omarchy's live colors.toml when present and reloads on theme switches.
+theme = "auto"
+up_key_mode = "search"
+icons = true
+cobra_complete = "explicit"
 show_info_panel = true
 max_menu_rows = 8
 max_editor_lines = 8
