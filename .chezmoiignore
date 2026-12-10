@@ -33,7 +33,6 @@ Bunfile
 Gofile
 Library/**
 .hammerspoon/**
-.config/iris/**
 .config/keywink/**
 .config/otty/**
 .bin/resolve-crashguard

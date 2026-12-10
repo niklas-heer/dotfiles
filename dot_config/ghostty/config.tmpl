@@ -1,8 +1,14 @@
 {{- if eq .chezmoi.os "darwin" -}}
 # Ghostty and cmux both read this file. cmux ignores the Application Support
 # location, so this is the only Ghostty config chezmoi manages.
-{{- if lookPath "zdeck" }}
-command = {{ lookPath "zdeck" }} --login
+{{- $zdeck := lookPath "zdeck" -}}
+{{- if and (not $zdeck) (stat "/opt/homebrew/bin/zdeck") -}}
+{{-   $zdeck = "/opt/homebrew/bin/zdeck" -}}
+{{- else if and (not $zdeck) (stat "/usr/local/bin/zdeck") -}}
+{{-   $zdeck = "/usr/local/bin/zdeck" -}}
+{{- end -}}
+{{- if $zdeck }}
+command = {{ $zdeck }} --login
 {{- else }}
 command = /bin/zsh
 {{- end }}

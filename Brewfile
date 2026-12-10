@@ -10,7 +10,6 @@ tap "niklas-heer/tap" # https://github.com/niklas-heer/homebrew-tap
 tap "nur-taskrunner/homebrew", "https://github.com/nur-taskrunner/homebrew.git" # https://github.com/nur-taskrunner/homebrew
 tap "satococoa/tap" # https://github.com/satococoa/homebrew-tap
 tap "libracoder/kiri" # https://github.com/libracoder/homebrew-kiri
-tap "versenilvis/iris" # https://github.com/versenilvis/homebrew-iris
 
 # Basics
 brew "git"
@@ -30,9 +29,9 @@ brew "ghq" # kept alongside repot; both read ghq.root
 brew "fzf" # fuzzy finder
 brew "pulumi" # infrastructure as code platform
 brew "television" # fuzzy finder and search TUI
-brew "oh-my-posh" # cross-shell prompt theme engine
-brew "carapace" # multi-shell completion library (fallback outside IRIS)
-brew "versenilvis/iris/iris" # IDE-style real-time TTY autocomplete (IRIS)
+brew "oh-my-posh" # fallback prompt theme engine (~/.nheer.omp.yaml, used with zdeck --native)
+brew "carapace" # multi-shell CLI completions (queried asynchronously by zdeck)
+brew "niklas-heer/tap/zdeck" # inline IDE interface over a persistent Zsh PTY
 brew "just" # better Makefiles
 brew "mask" # task runner defined in markdown files
 brew "nur" # task runner

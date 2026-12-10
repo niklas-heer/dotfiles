@@ -3,8 +3,9 @@ schema_version = 1
 id = "01M93DVWYPK2W0W3DB2AJ3NZPG"
 title = "Adopt IRIS for IDE-style Zsh completions"
 date = "2026-12-05"
-status = "accepted"
+status = "superseded"
 tags = ["shell", "tooling"]
+superseded_by = ["01M9FZPWQM698ZMVXRQDHKT06Y"]
 related_to = ["01M6WCG1CDMPXPJP519N3B7BMS", "01M93AY5YGR63JF1DNKQ6EYJWX"]
 +++
 

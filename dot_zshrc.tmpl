@@ -54,13 +54,6 @@ bindkey '^[OA' up-line-or-beginning-search
 bindkey '^[[B' down-line-or-beginning-search
 bindkey '^[OB' down-line-or-beginning-search
 
-{{- if eq .chezmoi.os "darwin" }}
-# macOS still uses IRIS until zdeck is installed there (set IRIS_RESCUE=1 to bypass).
-if (( ! ${+__zdeck_shim_zdotdir} )); then
-  zsh-init-cache iris iris init zsh
-fi
-{{- end }}
-
 # Completions: inside zdeck, keep fast cached compinit + repot completions for
 # Tab queries, and skip carapace's ZLE hook since zdeck calls carapace async.
 if (( ${+__zdeck_shim_zdotdir} )); then
@@ -71,7 +64,7 @@ if (( ${+__zdeck_shim_zdotdir} )); then
     compinit -i -D
   fi
   zsh-init-cache repot-completions repot completions zsh
-elif [[ -z "$IRIS_PID" ]]; then
+else
   autoload -Uz compinit
   if [[ -f "${ZDOTDIR:-$HOME}/.zcompdump" ]]; then
     compinit -C
@@ -82,9 +75,6 @@ elif [[ -z "$IRIS_PID" ]]; then
   zsh-init-cache carapace carapace _carapace
   compdef _git git
   zsh-init-cache repot-completions repot completions zsh
-else
-  # Stub compdef so tool init snippets (e.g. tv) stay silent when compinit is skipped.
-  compdef() { : }
 fi
 
 # Prompt: zdeck draws its own inline status bar and prompt, so skip oh-my-posh

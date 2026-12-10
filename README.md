@@ -36,8 +36,8 @@ chezmoi init --apply niklas-heer
 
 | Variant | Package manifest | Shell & terminal | Agent instructions |
 | --- | --- | --- | --- |
-| `macos` | [`Brewfile`](Brewfile), [`Bunfile`](Bunfile), [`Gofile`](Gofile) | Zsh (`~/.zprofile`, `~/.zshrc`, `IRIS`, `oh-my-posh`) + Ghostty | Per-agent files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, etc.) |
-| `linux-omarchy` | [`Omarchyfile`](Omarchyfile) | Zsh (`~/.zprofile`, `~/.zshrc`, `IRIS`, `oh-my-posh`) + Ghostty (Omarchy live theme + Zsh) | Single-source `~/.agents/AGENTS.md` (preserving Omarchy's symlinks) |
+| `macos` | [`Brewfile`](Brewfile), [`Bunfile`](Bunfile), [`Gofile`](Gofile) | Zsh (`~/.zprofile`, `~/.zshrc`, `zdeck`, `oh-my-posh` fallback) + Ghostty | Per-agent files (`~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, etc.) |
+| `linux-omarchy` | [`Omarchyfile`](Omarchyfile) | Zsh (`~/.zprofile`, `~/.zshrc`, `zdeck`, `oh-my-posh` fallback) + Ghostty (Omarchy live theme + Zsh) | Single-source `~/.agents/AGENTS.md` (preserving Omarchy's symlinks) |
 
 `Omarchyfile` mirrors `Brewfile` for Omarchy machines. Each line declares `<kind> <package>`:
 - `curated <pkg>` installs an Omarchy curated CLI via `omarchy-pkg-add-curated`.
@@ -60,7 +60,7 @@ When `Omarchyfile` changes, `chezmoi apply` installs only the packages that are 
 * [chezmoi](https://www.chezmoi.io/) keeps the dotfiles in sync across machines
 * [Homebrew](https://brew.sh) installs macOS packages via `Brewfile`
 * [Omarchy](https://omarchy.org/) and `pacman` install Linux packages via `Omarchyfile`
-* [zsh](https://www.zsh.org/) is the interactive shell on both macOS and Omarchy Linux, paired with [IRIS](https://github.com/versenilvis/IRIS) for IDE-style TTY autocomplete and cached tool inits
+* [zsh](https://www.zsh.org/) is the interactive shell on both macOS and Omarchy Linux, wrapped by [zdeck](https://github.com/niklas-heer/zdeck) for IDE-style completions, history recall, and cached tool inits
 
 ## Git repositories
 
@@ -79,7 +79,7 @@ The older `np` helper remains available and uses `repot root`.
 
 ## Shell startup
 
-Zsh is used on both variants (`~/.zprofile` adapts PATH and environment per OS, sourcing Omarchy's `env-bootstrap` on Linux and inlining Homebrew on macOS). On Omarchy Linux, Ghostty launches [zdeck](https://github.com/niklas-heer/zdeck) (`~/.config/zdeck/config.toml`) wrapping Zsh with live completions, semantic kind tags, a contextual info panel, inline ghost text, and `Ctrl-R`/`Alt-C` overlays while following Omarchy's active terminal palette (`theme = "default"`). Run `zdeck --native` to drop into plain Zsh with oh-my-posh at any time. On macOS, `~/.zshrc` keeps [IRIS](https://github.com/versenilvis/IRIS) until `zdeck` is installed via Homebrew. `~/.zshrc` caches each tool's `init zsh` output in `~/.cache/zsh/init/` (rebuilt automatically when the binary changes).
+Zsh is used on both variants (`~/.zprofile` adapts PATH and environment per OS, sourcing Omarchy's `env-bootstrap` on Linux and inlining Homebrew on macOS). On both macOS and Omarchy Linux, Ghostty launches [zdeck](https://github.com/niklas-heer/zdeck) (`~/.config/zdeck/config.toml`) wrapping Zsh with live completions, semantic kind tags, a contextual info panel, inline ghost text, and `Ctrl-R`/`Ctrl-T`/`Alt-O`/`Alt-C` overlays (`theme = "tokyo-night"` on macOS, `theme = "auto"` following Omarchy's active palette on Linux). Run `zdeck --native` to drop into plain Zsh with oh-my-posh at any time. `~/.zshrc` caches each tool's `init zsh` output in `~/.cache/zsh/init/` (rebuilt automatically when the binary changes).
 Helpers such as `np`, `nht`, `t3o` and `homelab-*` are autoloaded from `~/.config/zsh/functions/` on first use, and `ls`/`lsa`/`lt`/`lta` use `eza` with icons and directory-first grouping. Ghostty launches Zsh on both variants: macOS uses Tokyo Night directly, while Omarchy keeps Omarchy's live theme file and `JetBrainsMono Nerd Font` (`font-size = 12.5`).
 
 ## Post tasks (macOS)

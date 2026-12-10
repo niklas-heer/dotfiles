@@ -1,6 +1,12 @@
 # zdeck configuration (https://github.com/niklas-heer/zdeck)
+shell = "zsh"
+{{- if eq .chezmoi.os "darwin" }}
+# Matches Ghostty's Tokyo Night theme on macOS.
+theme = "tokyo-night"
+{{- else }}
 # "auto" reads Omarchy's live colors.toml when present and reloads on theme switches.
 theme = "auto"
+{{- end }}
 up_key_mode = "search"
 icons = true
 cobra_complete = "explicit"
