@@ -16,6 +16,10 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 - **Normal headings over cute ones.** Prefer *"Summary"*, *"Important files"*, *"Rules"* over *"The short version"* or *"Files worth knowing"*.
 - **Match casual peer-sync tone in internal meeting docs.** Skip bold `**Topic:**` prefixes on bullets and dense status-report phrasing (they read sterile and AI-generated). Write light, conversational first-person bullets matching prior entries, and use native Google Docs Date chips (`@Dec 11, 2026`) for dates.
 
+## 2026-12-10 (Slack — colleague reply to "jot down")
+
+- **Skip folksy native-English phrasal idioms in chat.** Phrases like *"jot down"* immediately stand out as un-Niklas to German and international colleagues (and invite teasing). Use plain international English instead: *"note it down"*, *"write it down"*, *"collect"*, *"list"*.
+
 ## 2026-12-16 (GitHub profile)
 
 - **Name the projects by what they do.** Niklas dislikes “off the clock” as a category for his projects. Use headings such as “Browser games” and “Developer tools” so readers can find what interests them.

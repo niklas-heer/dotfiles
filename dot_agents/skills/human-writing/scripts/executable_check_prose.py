@@ -59,6 +59,10 @@ PHRASE_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
         r"^(?:#{1,6}\s+|\*\*)(?:the short version|files worth knowing|under the hood)\b",
         re.IGNORECASE | re.MULTILINE,
     )),
+    ("folksy_idiom", "Folksy native-English idiom (use plain international English)", re.compile(
+        r"\b(?:jot(?:ted|ting)?\s+down|swing\s+it|rock[\s-]solid)\b",
+        re.IGNORECASE,
+    )),
 ]
 
 
