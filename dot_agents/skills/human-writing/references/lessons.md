@@ -20,6 +20,11 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 
 - **Skip folksy native-English phrasal idioms in chat.** Phrases like *"jot down"* immediately stand out as un-Niklas to German and international colleagues (and invite teasing). Use plain international English instead: *"note it down"*, *"write it down"*, *"collect"*, *"list"*.
 
+## 2026-12-11 (Slack — async-first & team nicknames)
+
+- **Default to async clarification, not meetings.** Do not suggest a "quick chat" or meeting in Slack drafts when an async question can resolve it; Niklas prefers avoiding extra meetings. Also do not add explicit meta-lines like *"No need for a meeting if we can figure this out async"* — asking the question directly in Slack already implies async.
+- **Use documented team nicknames.** Always check `wiki/knowledge/team/cps-team-context.md` for how Niklas addresses teammates (e.g., *Shiuh*, not *Shiuh Sen*).
+
 ## 2026-12-16 (GitHub profile)
 
 - **Name the projects by what they do.** Niklas dislikes “off the clock” as a category for his projects. Use headings such as “Browser games” and “Developer tools” so readers can find what interests them.
