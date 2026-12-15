@@ -18,3 +18,5 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 ## 2026-12-16 (GitHub profile)
 
 - **Name the projects by what they do.** Niklas dislikes “off the clock” as a category for his projects. Use headings such as “Browser games” and “Developer tools” so readers can find what interests them.
+- **Let the project list do the talking.** Keep the intro short and give each project a direct link and a concrete description. Niklas prefers seeing the range of his work over reading a career narrative.
+- **Call project videos “videos”.** Niklas usually says “video” for a demo or walkthrough. Avoid “film” in his copy and in generated labels.
