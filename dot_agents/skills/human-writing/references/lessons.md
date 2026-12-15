@@ -14,3 +14,7 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 - **Apply ASD-STE100 clarity principles.** Short active sentences, one main thought per sentence, plain everyday words, and consistent naming (one term per concept) make technical and casual messages dramatically easier to read, especially for non-native English recipients.
 - **No bold headers in chat drafts (WhatsApp/Slack).** Use plain conversational lead-ins (`On X:`, `About Y:`) and short paragraphs instead of `**Heading:**` blocks, and avoid heavy English idioms (*"swing it"*, *"mileage"*, *"rock solid"*).
 - **Normal headings over cute ones.** Prefer *"Summary"*, *"Important files"*, *"Rules"* over *"The short version"* or *"Files worth knowing"*.
+
+## 2026-12-16 (GitHub profile)
+
+- **Name the projects by what they do.** Niklas dislikes “off the clock” as a category for his projects. Use headings such as “Browser games” and “Developer tools” so readers can find what interests them.
