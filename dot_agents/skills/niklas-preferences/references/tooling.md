@@ -10,6 +10,10 @@ Niklas prefers `mise` for development tool setup and version management, and for
 
 Niklas prefers the [Jev oracle](../../jev-oracle/SKILL.md) for quick, bounded semantic evaluations that could inform a next step. Use the existing session when available, with task-specific uncertainty handling; deterministic checks and direct evidence remain preferable when they settle the question. The oracle advises rather than authorizes or executes decisions.
 
+## Implementation subagents
+
+When using subagents, Niklas prefers Opus for general implementation and Neon for performance optimization and architecture. Use Astra when needed. This preference guides model selection when delegation is authorized. Follow any more specific model request for the task. Confirmed 2026-12-16.
+
 ## CI and delivery
 
 Niklas prefers Dagger with the Dang SDK for CI and, when delivery automation is needed, CD (confirmed 2026-09-19, primarily CI). Use the shared `dagger-ci` skill when setting up or changing pipelines. Keep mise for tool versions and local task shortcuts, with Dagger orchestrating containerized checks. Preserve native platform checks where Linux containers cannot provide equivalent coverage. This is a default for relevant work, not a request to migrate every existing repository or add deployment stages.
