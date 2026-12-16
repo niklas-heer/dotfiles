@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dotfiles · Niklas Heer</title>
+  <meta name="description" content="Switch between my macOS and Omarchy Linux desktops. Explore the public settings behind Ghostty, Zsh, packages and repository shortcuts.">
+  <link rel="canonical" href="https://dotfiles.nheer.io/">
+  <meta property="og:url" content="https://dotfiles.nheer.io/">
+  <meta property="og:title" content="Niklas Heer’s dotfiles">
+  <meta property="og:description" content="Open a file, switch between macOS and Omarchy, and see why I chose each setting.">
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/demo.js"></script>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="/"><img src="/icon.svg" width="36" height="36" alt="">Niklas Heer</a>
+    <nav aria-label="Project">
+      <a data-event="docs" href="https://github.com/niklas-heer/dotfiles#setup">Setup guide</a>
+      <a data-event="github" href="https://github.com/niklas-heer/dotfiles">GitHub ↗</a>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="demo" aria-label="Desktop demo">
+      <div class="intro">
+        <div>
+          <h1>My dotfiles<span aria-hidden="true">_</span></h1>
+          <p>Open a file, then switch desktops to see what changes.</p>
+        </div>
+        <div class="switch" role="group" aria-label="Desktop">
+          <button data-os="macos" aria-pressed="true">macOS</button>
+          <button data-os="omarchy" aria-pressed="false">Omarchy Linux</button>
+        </div>
+      </div>
+      <noscript>Turn on JavaScript to try the desktop, or follow the setup guide for both systems.</noscript>
+      <div class="desktop" data-system="macos" hidden>
+        <div class="files" role="group" aria-label="Open a file">
+          <button data-file="terminal" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="3" fill="#26263f" stroke="#fdf2d5"/><path stroke="#baffae" stroke-width="2" fill="none" d="m5 8 4 4-4 4m6 0h7"/></svg>
+            Terminal
+          </button>
+          <button data-file="shell" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f3edff" d="M4 1h11l5 5v17H4z"/><path fill="#ae89ee" d="M14 1v6h6z"/><path fill="none" stroke="#422b74" stroke-width="2" d="M7 10h9l-8 8h9"/></svg>
+            Shell
+          </button>
+          <button data-file="packages" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffb562" d="m1 6 11-5 11 5v12l-11 5-11-5Z"/><path fill="#cc6947" d="M12 11 23 6v12l-11 5z"/><path fill="#ffe5ab" d="m1 6 11-5 11 5-11 5z"/><path fill="#a45745" d="m6 3.7 2-.9 11 5V13l-2 .9V8.7z"/></svg>
+            Packages
+          </button>
+          <button data-file="repos" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#aedffb" d="M1 4h9l2 2h11v14H1z"/><path fill="#508def" d="M1 8h22v12H1z"/><path stroke="#fff" fill="none" d="M9 10v8m0-3q6 0 6-5"/><g fill="#fff"><circle cx="9" cy="11" r="1.5"/><circle cx="9" cy="17" r="1.5"/><circle cx="15" cy="11" r="1.5"/></g></svg>
+            Repos
+          </button>
+        </div>
+        <section class="window" aria-label="File preview">
+          <div class="bar"><span aria-hidden="true" class="lights"></span><span id="path"></span></div>
+          <div class="body">
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="title"></h2>
+              <p id="description"></p>
+            </div>
+            <div class="code">
+              <div><a id="source" data-event="docs">Source ↗</a><button id="copy">Copy snippet</button></div>
+              <pre><code id="snippet"></code></pre>
+            </div>
+            <span class="sr" id="feedback" role="status"></span>
+            <details>
+              <summary>Why this setup?</summary>
+              <p id="why"></p>
+              <a id="record" data-event="docs">Read the decision ↗</a>
+            </details>
+          </div>
+        </section>
+      </div>
+      <p class="caption">Illustrated desktops with excerpts from my public files. Nothing runs on your machine.</p>
+    </section>
+    <section class="notes" aria-label="About the files">
+      <div>
+        <h2>One repo for two desktops</h2>
+        <p>Dotfiles are the settings I carry from one machine to the next. I use chezmoi to pick the right files for each system when I set it up.</p>
+        <a data-event="docs" href="https://github.com/niklas-heer/dotfiles#machine-variants">Compare the setups ↗</a>
+      </div>
+      <div>
+        <h2>Why I keep a decision log</h2>
+        <p>A config file tells me which shell I chose. When I want to remember why I dropped the others, I look up the original decision in vrdx.</p>
+        <a data-event="docs" href="https://github.com/niklas-heer/dotfiles/tree/main/decisions">Browse the decisions ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://nheer.io/?v=1">← More projects</a>
+    <p>I count daily totals for views, desktop switches, files opened, decisions read, copies and links to the docs or GitHub. No cookies, file names or clipboard text.</p>
+  </footer>
+</body>
+</html>

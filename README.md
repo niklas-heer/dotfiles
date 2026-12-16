@@ -1,5 +1,7 @@
 # nheer `dotfiles`
 
+[Explore the interactive desktop](https://dotfiles.nheer.io/#demo) to compare macOS and Omarchy settings and read why I chose them.
+
 ![Terminal](https://raw.github.com/niklas-heer/dotfiles/main/.github/img/2025-02-13_terminal.png "Ghostty & Zsh")
 
 Dotfiles managed with [`chezmoi`](https://www.chezmoi.io/) for two machine variants: **macOS** (`macos`) and **Omarchy Linux** (`linux-omarchy`).
