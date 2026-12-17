@@ -1,0 +1,34 @@
+#!/bin/bash
+# Wrapper around /usr/bin/journalctl used only by omarchy-crash-watch.service.
+# Drops intentional sandbox OOM/crash events from transient test scopes while
+# leaving all real app crashes and system OOM notifications intact.
+
+set -euo pipefail
+
+# Only filter JSON event streams (as invoked by omarchy-crash-watch).
+is_json=0
+prev=""
+for arg in "$@"; do
+  if [[ $prev == "-o" || $prev == "--output" ]] && [[ $arg == "json" ]]; then
+    is_json=1
+    break
+  fi
+  if [[ $arg == "--output=json" || $arg == "-ojson" ]]; then
+    is_json=1
+    break
+  fi
+  prev=$arg
+done
+
+if (( ! is_json )); then
+  exec /usr/bin/journalctl "$@"
+fi
+
+# Extend this regex to ignore additional transient sandbox/test scopes.
+readonly IGNORED_SCOPE_REGEX='(^|/)context-mode-rs-[0-9]+-[0-9]+\.scope$'
+
+/usr/bin/journalctl "$@" | /usr/bin/jq --unbuffered -c --arg re "$IGNORED_SCOPE_REGEX" '
+  def ignored_scope:
+    type == "string" and test($re);
+  select((.USER_UNIT | ignored_scope | not) and (.COREDUMP_CGROUP | ignored_scope | not))
+'

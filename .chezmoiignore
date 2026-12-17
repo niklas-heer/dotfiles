@@ -63,5 +63,7 @@ Omarchyfile
 2-omarchy-pkgs.sh
 .agents/AGENTS.md
 .config/fastfetch/**
+.config/omarchy/crash-watch-filter/**
+.config/systemd/user/omarchy-crash-watch.service.d/**
 .config/uwsm/**
 {{- end }}
