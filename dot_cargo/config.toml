@@ -1,4 +1,14 @@
+# Cap per-invocation compiler parallelism so concurrent Cargo runs (e.g. across
+# parallel agent worktrees) do not spike RAM on 32 GB machines. Override with -j.
+[build]
+jobs = 8
+
+# Keep file/line info for panic and test backtraces without full DWARF variable
+# tables; override with CARGO_PROFILE_DEV_DEBUG=true when using a debugger.
+[profile.dev]
+debug = "line-tables-only"
+
 # Dependencies rarely need debugger info; dropping it keeps debug and test builds
-# about a quarter smaller. Workspace crates keep full debug info.
+# smaller and cuts link-time memory use.
 [profile.dev.package."*"]
 debug = false
