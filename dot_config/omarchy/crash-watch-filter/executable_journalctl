@@ -1,7 +1,12 @@
 #!/bin/bash
 # Wrapper around /usr/bin/journalctl used only by omarchy-crash-watch.service.
-# Drops intentional sandbox OOM/crash events from transient test scopes while
-# leaving all real app crashes and system OOM notifications intact.
+# Drops two kinds of expected events while leaving real app crashes and system
+# OOM notifications intact:
+#   1. Intentional sandbox OOM/crash events from transient test scopes.
+#   2. Crashes of development builds that a coding agent runs itself: the
+#      process lives in a T3 Code agent scope AND its binary is a fresh build
+#      (Cargo target/ dir) or sits in an agent scratch directory. The agent
+#      already sees the failure; core dumps stay in coredumpctl either way.
 
 set -euo pipefail
 
@@ -27,8 +32,22 @@ fi
 # Extend this regex to ignore additional transient sandbox/test scopes.
 readonly IGNORED_SCOPE_REGEX='(^|/)context-mode-rs-[0-9]+-[0-9]+\.scope$'
 
-/usr/bin/journalctl "$@" | /usr/bin/jq --unbuffered -c --arg re "$IGNORED_SCOPE_REGEX" '
-  def ignored_scope:
-    type == "string" and test($re);
-  select((.USER_UNIT | ignored_scope | not) and (.COREDUMP_CGROUP | ignored_scope | not))
+# Agent scopes and dev-build executables. A crash is dropped only when both
+# match, so installed programs and crashes outside agent threads still notify.
+readonly AGENT_SCOPE_REGEX='(^|/)t3code-[a-z0-9]+-[0-9a-f]+\.scope$'
+readonly DEV_EXE_REGEX='/target/([^/]+/)?(debug|release)/|^/tmp/claude-[0-9]+/'
+
+/usr/bin/journalctl "$@" | /usr/bin/jq --unbuffered -c \
+  --arg re "$IGNORED_SCOPE_REGEX" \
+  --arg agent "$AGENT_SCOPE_REGEX" \
+  --arg dev "$DEV_EXE_REGEX" '
+  def matches($r):
+    type == "string" and test($r);
+  def agent_dev_build_crash:
+    (.COREDUMP_CGROUP | matches($agent)) and (.COREDUMP_EXE | matches($dev));
+  select(
+    (.USER_UNIT | matches($re) | not)
+    and (.COREDUMP_CGROUP | matches($re) | not)
+    and (agent_dev_build_crash | not)
+  )
 '
