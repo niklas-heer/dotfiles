@@ -23,3 +23,11 @@ Concise, verified cross-site lessons from real `ardia` runs. Keep entries short,
 
 - **Group intentional multi-tab outputs; close scratch tabs.**
   - *Rule:* When opening several pages for Niklas to review, use `ardia groups create --unpinned --name "<task>" --icon "…" --url …` in one command instead of leaving loose ungrouped tabs.
+
+- **Never poll by navigating a tab the user is acting in.** (2026-12-19, ardia 0.9.0)
+  - *Symptom:* While Niklas signed in to Eclipse from the Open VSX profile tab, a `goto` polling loop on that same tab reloaded it every ~18 s and threw him back out of the login. To him it looked like an endless redirect loop.
+  - *Rule:* While waiting for a human step, poll with read-only calls (`read`, `get url`) or watch a separate tab; never `goto`/reload the tab you asked the user to use. Ask the user to say when they are done if the page needs a reload to show the new state.
+
+- **Read secrets from fields without regex-grabbing the page-data wrapper.**
+  - *Symptom:* `ardia browse get value <ref>` wraps output in `<<<UNTRUSTED_PAGE_CONTENT nonce=…>>>` lines; `grep -oE '[A-Za-z0-9_-]{20,}'` matched `UNTRUSTED_PAGE_CONTENT` instead of the token.
+  - *Rule:* Drop the marker lines (`grep -vE '^<<<'`), take the value line, and check its length/prefix shape (masked) before using it.
