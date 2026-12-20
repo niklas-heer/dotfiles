@@ -23,9 +23,9 @@ pkg zoxide               # Smarter cd
 aur oh-my-posh-bin       # Fallback prompt theme engine (~/.nheer.omp.yaml, used with zdeck --native)
 aur carapace-bin         # Multi-shell CLI completions (queried asynchronously by zdeck)
 
-# Pacman packages (Arch extra, Omarchy, and [nheer] repo)
+# Pacman packages (Arch extra, Omarchy, [nheer], and [ardia] repos)
 pkg chezmoi              # Dotfile manager
 pkg repot                # Git repository manager ([nheer] repo)
-pkg ardia-bin            # Ardia browser ([nheer] repo)
+pkg ardia-bin            # Ardia browser (official [ardia] repo)
 pkg 1password            # 1Password desktop app
 pkg 1password-cli        # 1Password CLI (op)
