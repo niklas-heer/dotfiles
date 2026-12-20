@@ -30,3 +30,8 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 - **Name the projects by what they do.** Niklas dislikes “off the clock” as a category for his projects. Use headings such as “Browser games” and “Developer tools” so readers can find what interests them.
 - **Let the project list do the talking.** Keep the intro short and give each project a direct link and a concrete description. Niklas prefers seeing the range of his work over reading a career narrative.
 - **Call project videos “videos”.** Niklas usually says “video” for a demo or walkthrough. Avoid “film” in his copy and in generated labels.
+
+## 2026-12-20 (Project READMEs and taglines)
+
+- **Show the benefit in the tagline.** For Litze, “Work in parallel. Test what lands together.” left the reader guessing what they’d gain. Say what they can find out or do.
+- **Give the example a consequence.** Follow the problem through a decision the reader can make with the tool. Explain an unfamiliar project name when it helps the reader understand the idea.
