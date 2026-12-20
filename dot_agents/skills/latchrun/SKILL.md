@@ -1,73 +1,87 @@
 ---
 name: latchrun
-description: Run local commands that need credentials through a Latchrun session, so secrets resolve once instead of prompting the password manager on every command. Use when a repository's own instructions adopt Latchrun, or when repeated local commands need 1Password, password-store or file-backed credentials.
+description: Run local commands that need credentials through a Latchrun session, so secrets resolve once and stay cached in daemon memory across topics and sleep/wake cycles. Use when a repository's own instructions adopt Latchrun, or when repeated local commands need 1Password, password-store or file-backed credentials.
 ---
 
 # Running credentialed commands with Latchrun
 
-Latchrun resolves declared credentials from a provider, caches them in memory for a bounded time, and runs approved commands with those values in their environment. Its purpose here is to stop a password manager from prompting on every command in a work session.
+Latchrun is a shared in-memory secrets cache for people and AI agents. It resolves declared credentials from a provider, caches them in daemon RAM by `(provider, reference)` for up to 30 days across sleep/wake cycles, and supplies them to approved commands.
 
-Adopt it when the repository being worked in says so. A repository that declares no Latchrun profile is not covered by this skill; run its commands normally.
+Adopt it when the repository being worked in says so, or when repeated local commands need 1Password, password-store or file-backed credentials. A repository that declares no Latchrun profile is unaffected unless you open an ad-hoc session for it.
 
-## Command policy is exact
+## Start or refresh a session in one command
 
-A profile lists complete commands. The canonical absolute executable and **every argument** must match one rule. There is no prefix matching, no wildcard, and no implicit shell evaluation. Configuring a shell does not authorize arbitrary scripts: with `--shell SCRIPT`, the whole script is one argument that must also match a rule.
-
-A command outside the allowlist fails with `policy_denied` and exit status 1. That is expected, not a malfunction. Widen the profile rather than working around it.
-
-## Start a session once per work session
+Use `session up` as the default entry point. It auto-starts the daemon if needed (using `systemd-run --user --unit=latchrun` on Linux for the default runtime), starts or resumes inactive sessions, preserves active profiles without re-prompting, and reuses every secret already cached in daemon memory:
 
 ```sh
-latchrun service start
-latchrun session start <name> --profile <path>
-latchrun run <name> --operation <id> -- /absolute/executable ARG ...
+# With a project profile (kept for a week, warming only missing secrets):
+latchrun session up <name> --profile <path> --for 1w --warm
+
+# Ad-hoc topic session (inherits all cached secrets, queries only NEW_KEY on demand):
+latchrun session up <topic> --for 1w --secret NEW_KEY=op://Vault/Item/field
+
+# Run a command (absolute path or bare name resolved on the session PATH):
+latchrun run <name> -- /absolute/executable ARG ...
 ```
 
-Use one session per project and name it after the repository directory, so a later step can find an existing session instead of starting a duplicate. Check first with `latchrun session status <name>`; start a new session only when none is active. Sessions expire after `ttl_seconds`, one hour by default.
+Use one session per project (named after the repository directory) or per topic. Check readiness without triggering a prompt using `latchrun session ready <name>` or `latchrun session list`.
 
 Every deliberate execution needs a fresh operation ID. Reusing one fails with `duplicate_operation`. Omitting `--operation` generates an ID and prints it on stderr before submission; prefer that over inventing a scheme.
 
-## Leave agents working while Niklas is away
+## Shared daemon cache and on-demand resolution
 
-When he is going to bed or stepping away and agents must keep working, he starts the session himself, or asks you to, with session options on `session start` or `session resume`:
+Resolved secrets are cached in daemon memory by `(provider, reference)` for up to **30 days** (`s`, `m`, `h`, `d`, `w` units, e.g. `9h`, `7d`, `1w`, `30d`).
 
-```sh
-latchrun session start <name> --profile <path> --unattended 9h --allow any-args
-```
+- **Partial resolution:** When any session warms or runs a command, Latchrun reuses already-cached secrets immediately and queries the provider **only for missing or expired references**. Concurrent callers needing the same cold reference share a single provider prompt.
+- **Lazy on-demand by default:** Without `--warm`, `--unattended`, or `warm_on_start: true`, nothing hits the provider at session start. Rules can declare `"credentials": ["VAR"]` to resolve only the secrets a specific command touches.
+- **Inheriting cached secrets:** Set `inherit_cache: true` (or `--inherit-cache`, default for ad-hoc `session up`) to pass all currently cached daemon secrets into a new topic while querying providers only for newly added secrets.
+- **Extending without re-authenticating:** Run `latchrun session extend <name> --for 1w` or `latchrun cache extend --for 1w`. Extensions never shorten an already-longer deadline.
+- **Inspecting and clearing:** `latchrun cache status` (or `cache list`) shows cached references and expiry without revealing values. `latchrun cache clear [REFERENCE_OR_ENV]` evicts one or all cached secrets. `latchrun session refresh <name>` clears that session's declared references from the shared cache (which also affects other sessions sharing those references).
 
-- `--unattended DURATION` (`45m`, `9h`, at most `24h`) sets the session and credential cache to that duration and resolves credentials before returning. Run it while he can answer the 1Password prompt. If it fails, the session is stopped; fix the provider and use `session resume` with the same options.
-- `--allow any-args` permits any arguments to the profile's listed executables. `--allow any-command` permits any absolute executable, and every such command receives the session's credentials.
+## Command policy and profile defaults
 
-Choose the narrowest scope that lets the work finish, and use `--allow` only when he has asked for that latitude. These options cannot be set in a profile. Confirm `unattended`, `command_scope` and `cache_expires_at` in the printed JSON and report them. Do not call `session refresh` during unattended work: the next lookup would need a prompt nobody can answer.
-
-The Mac must stay awake (see the `goodnight` skill). SSH signatures through the 1Password agent are not cached and can still prompt. `timeout_seconds` still limits each command.
-
-## Widen the allowlist when a command is denied
-
-Editing a profile does not affect a running session, and `session resume` on an active session fails with `session_active`. The loop is:
+A profile can match commands by exact `args`, by `"args_prefix": [...]`, or with `"any_args": true`, and can declare top-level defaults including `ttl_seconds`, `cache_ttl_seconds`, `command_scope` (`exact`, `any_args`, `any_command`), `warm_on_start`, `inherit_cache`, `extra_path`, and `provider_timeout_seconds` (default 120s). Validate and dry-run a profile before starting:
 
 ```sh
-latchrun session stop <name>
-# add the complete command to "commands" in the profile
-latchrun session resume <name> --profile <path>
+latchrun profile check <path>
+latchrun profile check <path> -- <command> [ARG ...]
 ```
 
-Resume keeps the session ID, its operation history and its used-ID reservations. It clears cached credentials, so the provider is consulted once more on the next run. Widen in one edit when several commands are already known, rather than stopping and resuming per command.
+When a profile needs a new command or secret, edit the file and reload in place without stopping the session or losing cached secrets:
+
+```sh
+latchrun session reload <name> --profile <path>
+# or simply:
+latchrun session up <name> --profile <path>
+```
 
 Report a widened allowlist in the work summary. Adding a command to a profile grants it credentials.
+
+## Leaving agents working while Niklas is away
+
+Start or update the session with `--unattended DURATION` (up to `30d`, e.g. `9h`, `1w`) so missing credentials resolve while Niklas can answer the 1Password prompt:
+
+```sh
+latchrun session up <name> --profile <path> --unattended 1w --allow any-args
+```
+
+Confirm `unattended`, `command_scope`, and `cache_expires_at` in the printed JSON and report them. Do not call `session refresh` or `cache clear` during unattended work.
+
+Sleep/wake preserves daemon RAM, so a `1w` session lets Niklas wake up and continue with zero prompts; only a full OS reboot or `latchrun service restart` clears cached secrets. SSH signatures through the 1Password agent are not cached and still follow the agent's approval policy.
 
 ## Choosing the run mode
 
 - Default stdin is null. Use it for ordinary non-interactive commands.
 - `--stdin` streams caller input through a bounded pipe, ending at EOF.
-- `--tty` allocates a terminal, merges stdout and stderr, and requires a client terminal. Use it only for genuinely interactive commands.
+- `--tty` allocates a terminal, merges stdout and stderr, and requires a client terminal.
+- `--cwd DIR` runs inside an admitted Git worktree; `--status-only` discards output inside Latchrun and returns only the exit code.
 
 Exit codes propagate, including `128 + signal`.
 
 ## References
 
-- [Profiles and providers](references/profiles.md) — profile fields, credential caching, provider choice, Git and object-storage recipes.
-- [Recovery and inspection](references/recovery.md) — interrupted sessions, lost responses, what the journal does and does not retain.
+- [Profiles and providers](references/profiles.md) — profile fields, shared caching, provider choice, Git and object-storage recipes.
+- [Recovery and inspection](references/recovery.md) — interrupted sessions, lost responses, upgrades, and common errors.
 
 ## Boundaries
 
