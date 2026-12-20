@@ -39,3 +39,8 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 ## 2026-12-21 (Developer tools)
 
 - **Lead with the work people coordinate every day.** For Litze, show someone trying two agents’ drafts while the others keep editing, then borrowing a file from another repository. A rare CI failure can demonstrate a feature, but it hides why someone would open the tool every morning.
+
+## 2026-12-21 (WhatsApp — casual replies)
+
+- **Keep casual WhatsApp replies short and human.** Do not pad chat replies into multi-paragraph recaps or LinkedIn-style summaries of someone's CV or background. Keep it to a few brief, natural lines.
+- **Do not repeat reactions in text.** If Niklas already reacted to a message or video, leave it out of the written reply unless he asks to comment on it.
