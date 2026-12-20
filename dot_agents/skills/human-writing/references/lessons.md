@@ -35,3 +35,4 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 
 - **Show the benefit in the tagline.** For Litze, “Work in parallel. Test what lands together.” left the reader guessing what they’d gain. Say what they can find out or do.
 - **Give the example a consequence.** Follow the problem through a decision the reader can make with the tool. Explain an unfamiliar project name when it helps the reader understand the idea.
+- **Use a developer’s own problem to explain a developer tool.** For Litze, show which source changes fail together and how to review them before merging. A warehouse story made readers learn an unrelated system before they could see why the version control tool exists.
