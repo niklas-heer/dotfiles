@@ -31,3 +31,10 @@ Concise, verified cross-site lessons from real `ardia` runs. Keep entries short,
 - **Read secrets from fields without regex-grabbing the page-data wrapper.**
   - *Symptom:* `ardia browse get value <ref>` wraps output in `<<<UNTRUSTED_PAGE_CONTENT nonce=…>>>` lines; `grep -oE '[A-Za-z0-9_-]{20,}'` matched `UNTRUSTED_PAGE_CONTENT` instead of the token.
   - *Rule:* Drop the marker lines (`grep -vE '^<<<'`), take the value line, and check its length/prefix shape (masked) before using it.
+
+## 2026-12-20 (`ardia 0.11.0`, Linux)
+
+- **Pass `--data-dir ~/.config/ardia` (or `ARDIA_DATA_DIR`) when `ardia call` works but `ardia browse` reports `unreachable`.**
+  - *Symptom:* `ardia tabs` and `ardia call control.devtoolsEndpoint` succeed, while `ardia browse` fails with `Ardia isn't running, or "Let the ardia command control Ardia" is off in Settings. (unreachable)`.
+  - *Cause:* The Linux Ardia browser runs with `--user-data-dir=/home/nheer/.config/ardia`, which `ardia browse`'s default data-dir lookup did not match.
+  - *Rule:* Pass `--data-dir "$HOME/.config/ardia"` (or export `ARDIA_DATA_DIR="$HOME/.config/ardia"`) on `ardia browse` commands on Linux when `ardia browse` reports `unreachable` while `ardia call status` works.
