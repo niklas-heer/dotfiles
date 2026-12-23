@@ -38,3 +38,15 @@ Concise, verified cross-site lessons from real `ardia` runs. Keep entries short,
   - *Symptom:* `ardia tabs` and `ardia call control.devtoolsEndpoint` succeed, while `ardia browse` fails with `Ardia isn't running, or "Let the ardia command control Ardia" is off in Settings. (unreachable)`.
   - *Cause:* The Linux Ardia browser runs with `--user-data-dir=/home/nheer/.config/ardia`, which `ardia browse`'s default data-dir lookup did not match.
   - *Rule:* Pass `--data-dir "$HOME/.config/ardia"` (or export `ARDIA_DATA_DIR="$HOME/.config/ardia"`) on `ardia browse` commands on Linux when `ardia browse` reports `unreachable` while `ardia call status` works.
+
+## 2026-12-23 (Linux)
+
+- **`ARDIA_DATA_DIR` breaks `ardia tabs`.**
+  - *Symptom:* With `ARDIA_DATA_DIR=~/.config/ardia` exported, `ardia browse` works but `ardia tabs` reports that Ardia isn't running. Without it, the reverse.
+  - *Rule:* Set the variable for `ardia browse` calls only.
+
+- **Clicks can fail with `tab_hidden` or `outcome_unknown`.**
+  - *Cause:* Background tabs get no mouse or keyboard input, and a mouse click in a visible tab may go unanswered even though the click went through.
+  - *Rule:* Use `open <url> --show` with a session of its own, then act through `page.evaluate` (`form.requestSubmit()`, dispatched events). Check the result before repeating anything that creates something.
+
+- **`attachTab` borrows a tab.** A script cannot navigate or reload it afterwards (`borrowed_tab`). Open the target URL in a new tab instead.
