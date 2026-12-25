@@ -42,6 +42,10 @@ returns True for every name on a Resolve object.
   (`CloseProject` discards unsaved changes). Afterwards `LoadProject` it and restore the timeline.
   Experiments go in a disposable `_mcp-<topic>` project that you delete when done.
 - Camera originals are read-only. Never overwrite a file Resolve has imported; write a new version.
+- Never kill, quit or force-restart Resolve: no `kill`, `pkill`, watchdog or `Quit()`. If a call
+  hangs, stop calling Resolve, gather evidence and report; the user decides (recipes: "The hang").
+- A derived copy you make for Resolve (a blurred or cropped clip) has no audio stream (`-an`); take
+  its sound from the original. Audio that ffmpeg copied in can deadlock Resolve.
 - Follow the project's own instructions (for example an `AGENTS.md` that says where the project
   library, caches and renders live).
 - When something is not scriptable (creating a project library, track-level audio effects), tell the
@@ -88,6 +92,7 @@ has V1 and A1.
 | Clip or title landed in the wrong timeline | Appends and inserts go to the current timeline (see step 1) |
 | Append returns `[item]`, track unchanged | The track doesn't exist (`AddTrack` first) or the range overlaps a clip; appends never overwrite |
 | Resolve aborts a second after an import (`std::out_of_range`) | `MediaPool.ImportMedia` after a timeline was built in the session. Import with `MediaStorage.AddItemListToMediaPool([path])`, one file per call |
+| A call never returns; `sample` shows the main thread in `HandleUIEX` waiting on a mutex; the log says `Failed to decode clip` | A derived file with audio that ffmpeg copied in is on the timeline. Report, don't kill Resolve; replace the file with a picture-only copy (`-an`) |
 | `launch_resolve` says running, next call says not running | No process yet (after a quit or crash). `pgrep -f 'MacOS/Resolve$'`, else `open -a "DaVinci Resolve"` and wait |
 | Title pushed every clip on V1 later | `Insert*IntoTimeline` is an insert edit on V1 at the playhead. Use the title recipe |
 | Re-rendered graphic shows old frames | Resolve caches decoded frames. New file name plus `ReplaceClip` |
