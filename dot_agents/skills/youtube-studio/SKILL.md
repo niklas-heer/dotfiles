@@ -46,7 +46,10 @@ edits. Filter by `offsetParent` before treating either as real.
 
 ## Upload a video
 
-1. Open `https://studio.youtube.com`, click `Videos hochladen`, and wait for `ytcp-uploads-dialog input[type=file]`.
+1. Open `https://studio.youtube.com/channel/UCeFBBW4lnDPQ3TArs--O9ZA/videos/upload?d=ud`, which opens the upload dialog
+   directly (since 2026-11-26 the dashboard has only `Erstellen`, no `Videos hochladen` button), and wait for
+   `ytcp-uploads-dialog input[type=file]`. Upload videos through the T3 preview pane: Claude in Chrome's `file_upload`
+   takes at most 10 MB per call, so it only suits thumbnails and captions.
 2. `upload` the absolute file path into that selector, then wait for `#title-textarea #textbox`.
 3. Studio fills in an **old title and description template**. Replace both: `type` with `clear: true` into
    `#title-textarea #textbox` and `#description-textarea #textbox`, which keeps newlines. Read both back with `innerText`.
