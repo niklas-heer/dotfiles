@@ -36,7 +36,7 @@ brew "mask" # task runner defined in markdown files
 brew "nur" # task runner
 brew "bat" # better cat
 brew "xh" # better httpie - interact with APIs (get, post, ...)
-brew "oven-sh/bun/bun" # better nodejs
+brew "oven-sh/bun/bun" # better nodejs; core has a bun too, so name the tap
 brew "go" # Go toolchain; also installs the Gofile globals
 brew "docker" # containers ftw 😅
 brew "fd" # better find
@@ -70,6 +70,7 @@ cask "rocket" # slack like emojis everywhere
 cask "mouseless" # vim-like and keyboard focused navigation
 cask "claude-code@latest" # Claude Code AI CLI app (frequent updates)
 cask "kiri" # lightweight Rust container runtime (try first; OrbStack fallback)
+cask "blender" # 3D: hero shots and renders for video projects, scriptable headless
 
 # Fonts
 # TODO: Add MonoLisa as my main font
