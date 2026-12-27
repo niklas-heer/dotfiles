@@ -20,6 +20,16 @@ Niklas prefers Dagger with the Dang SDK for CI and, when delivery automation is 
 
 For local container engines on macOS, **Kiri** is the default Docker context (`kiri`, socket `unix://$HOME/.kiri/run/docker.sock`), with **OrbStack** (`docker --context orbstack`, socket `unix://$HOME/.orbstack/run/docker.sock`) kept as the fallback when Kiri lacks a needed capability or hits a compatibility issue (confirmed 2026-12-03; Colima removed, superseding the 2026-09-19 Apple `container`/Colima default). Try Kiri first for Docker, Compose, and build workloads; note that `/var/run/docker.sock` still points to OrbStack, so tools that bypass Docker contexts need `DOCKER_HOST=unix://$HOME/.kiri/run/docker.sock` to reach Kiri. Host SSH agent forwarding into Kiri uses `/run/host-services/ssh-auth.sock` backed by 1Password (`SSH_AUTH_SOCK` in `~/.zprofile` and `launchctl`). Images and volumes are separate per runtime; do not install another engine as an extra fallback.
 
+## Close the windows you open
+
+Niklas found many leftover terminal windows on his MacBook Pro and asked on 2026-12-28 that agents close the windows they open. This applies on every machine, including one you reach through another thread.
+
+- Run commands and tests without a window where you can. When a check needs one, note which window it opened.
+- Close it, and stop the programs in it, as soon as the check ends, also when it failed or was cut short. Before you finish, list the open windows and compare them with the start.
+- If a project's test or script leaves windows open, fix that there or report it.
+- Close only what you opened. Leave Niklas's own windows, unclear ones, and those of running threads alone, and name them in your report. Never quit a whole terminal app to clean up.
+- When you hand work to another agent that may open windows, pass this rule on.
+
 ## Disk space and generated build output
 
 Niklas's Mac is regularly close to a full disk, and he asked on 2026-09-27 that agents clean up regenerable data they create as they work, especially debug builds. Rust debug builds with tests easily reach several GB per project.
