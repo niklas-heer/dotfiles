@@ -58,6 +58,7 @@ cask "ghostty" # terminal
 cask "1password" # password manager
 cask "1password-cli" # to use password manager in cli
 cask "raycast" # productivity replaces Alfred and Spotlight, config synced via cloud
+cask "niklas-heer/tap/keywink" # key-sequence launcher for the Hyper-key groups (my own app)
 cask "setapp" # subscription service for some paid apps
 cask "hammerspoon" # powerful automation with Lua (e.g. shortcuts or global mute)
 cask "amethyst" # tiling window manager similar to xmonad
