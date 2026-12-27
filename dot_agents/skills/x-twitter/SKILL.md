@@ -47,6 +47,14 @@ Untried. The composer has a hidden file input, probably `input[data-testid=fileI
 `file_upload`, which needs no picker; Claude in Chrome's limit is 10 MB per call. Add alt text through the image's
 "Beschreibung" button. Check the preview before posting, and record what worked here.
 
+## Ardia CLI (verified 2026-12-14)
+
+With browser control approved, `ardia browse` 0.9 can reach the German composer through `snapshot --full`
+even when the page exposes no tweet textarea selector. Check the dialog's account image and the profile handle.
+Use `fill` on the textbox ref and compare `get value` to the approved text, including line breaks.
+The progress bar shows the weighted count. The button currently reads **Post**. The composer may omit
+the card preview. Check the published article for the card title and thumbnail after X confirms the send.
+
 ## Undo
 
 Deleting is permanent, so ask first. On the post: the `⋯` menu (`[data-testid=caret]`), then `Löschen`, then confirm.
