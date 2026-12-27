@@ -20,8 +20,7 @@ mkdir -p $HOME/.cache/carapace
 # Fix scrolling to be classic
 defaults write com.apple.swipescrolldirection -bool NO
 
-# Speed up animations
-defaults write com.apple.Accessibility ReduceMotionEnabled -int 1
+# Speed up window resizing
 defaults write NSGlobalDomain NSWindowResizeTime -float 0.001
 
 # Setup Dock: speed up animations, move to right position, resize, autohide
