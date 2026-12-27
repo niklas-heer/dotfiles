@@ -63,8 +63,27 @@ edits. Filter by `offsetParent` before treating either as real.
 7. Verify on `https://studio.youtube.com/video/<id>/edit`: title, description, `ytcp-video-metadata-visibility`, and the
    kids and altered-content radios. The altered-content radios on this page appear only after clicking `#toggle-button`.
 
+Pitfalls (T3 preview pane, 2026-12-25):
+- **"Identität bestätigen"** can appear right after the file is set. `Weiter` opens a popup that confirms but can't report
+  back, so the dialog hangs. Reload Studio (accept the `beforeunload` dialog), check that no draft was left, and upload
+  again: the confirmation then counts. If Google asks for a password or passkey, that step is the user's.
+- `preview_act type` stops after 15 s (about 1,700 characters). Add the rest of a long description with `preview_evaluate`:
+  put the caret at the end, then `document.execCommand('insertText', …)`.
+- **Second subtitle language:** `…/translations` → `Sprache hinzufügen` → the language → `Hinzufügen` in the row
+  `Manuelle Untertitel` (the first `Hinzufügen` is the thumbnail), then the same upload steps as for captions.
+
 For the details worth setting on every video (text, tags, thumbnail, captions, announcing it), use the
 `youtube-publish` skill. It decides what to set; this section says how.
+
+## Resume a private draft (Zeile, 2026-12-14)
+
+Find the original upload in channel content by video ID and duration. Click **Entwurf bearbeiten** on its row.
+Wait until the visible `ytcp-uploads-dialog` shows the expected video link. Studio can leave a second set of title
+and description fields behind that dialog. Scope both fields to the dialog and check their saved values after reopening.
+
+Under **Video-Elemente**, choose **Untertitel → Bearbeiten → Optionen → Datei hochladen**. Use the timed file
+input described below and choose **Fertig**. The saved row reads **Englisch von dir**. Set the title and description
+language separately on the published video's edit page. Verify it after a reload.
 
 ## Video settings (edit page, verified 2026-11-23)
 
