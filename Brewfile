@@ -71,6 +71,7 @@ cask "betterdisplay" # be able to set the right resulotion for every display
 cask "rocket" # slack like emojis everywhere
 cask "mouseless" # vim-like and keyboard focused navigation
 cask "claude-code@latest" # Claude Code AI CLI app (frequent updates)
+cask "antigravity-cli" # Google Antigravity CLI (agy), successor to Gemini CLI
 cask "kiri" # lightweight Rust container runtime (try first; OrbStack fallback)
 cask "blender" # 3D: hero shots and renders for video projects, scriptable headless
 
