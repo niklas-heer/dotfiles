@@ -13,7 +13,8 @@ everything back, and judge pictures by rendered frames.
 
 Blackmagic's official ResolveMCP ships with Resolve Studio. Find its tools through the host's tool
 discovery; the namespace varies (Claude Code: ToolSearch `DaVinci Resolve`). Tool names below are
-unqualified.
+unqualified. On Linux the server is `/opt/resolve/bin/ResolveMCP` (stdio), registered directly as
+the `davinci-resolve` MCP server.
 
 - `run_script` runs Python with `resolve` and `project` injected; set `result`. It has no `os` or
   file access. The default timeout is 10 s; pass `timeout` up to 60. `project` is bound when the call
@@ -93,7 +94,7 @@ has V1 and A1.
 | Append returns `[item]`, track unchanged | The track doesn't exist (`AddTrack` first) or the range overlaps a clip; appends never overwrite |
 | Resolve aborts a second after an import (`std::out_of_range`) | `MediaPool.ImportMedia` after a timeline was built in the session. Import with `MediaStorage.AddItemListToMediaPool([path])`, one file per call |
 | A call never returns; `sample` shows the main thread in `HandleUIEX` waiting on a mutex; the log says `Failed to decode clip` | A derived file with audio that ffmpeg copied in is on the timeline. Report, don't kill Resolve; replace the file with a picture-only copy (`-an`) |
-| `launch_resolve` says running, next call says not running | No process yet (after a quit or crash). `pgrep -f 'MacOS/Resolve$'`, else `open -a "DaVinci Resolve"` and wait |
+| `launch_resolve` says running, next call says not running | No process yet (after a quit or crash). macOS: `pgrep -f 'MacOS/Resolve$'`, else `open -a "DaVinci Resolve"`. Linux: `pgrep -af /opt/resolve/bin/resolve \| grep -v ResolveMCP` (not `pgrep -x`: the process renames itself "GUI Thread"), else `setsid -f uwsm-app -- /opt/resolve/bin/resolve`. Then wait. On Linux a Resolve left stuck after SIGTERM silently blocks every new launch: report it, the user decides whether to end it |
 | Title pushed every clip on V1 later | `Insert*IntoTimeline` is an insert edit on V1 at the playhead. Use the title recipe |
 | Re-rendered graphic shows old frames | Resolve caches decoded frames. New file name plus `ReplaceClip` |
 | Render job stays "Ready" | An earlier preset (e.g. "Audio Only") still governs it. Load the intended preset first |
