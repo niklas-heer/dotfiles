@@ -14,7 +14,7 @@ Honor any supplied account, query, time window, or focus.
 
 ## Access and scope
 
-Use the installed `gog` CLI, prefixing shell commands with `rtk` where available.
+Use the installed `gog` CLI.
 Check accounts with `gog auth list --json --no-input`. Use an explicitly selected
 account, or the sole Gmail account. If multiple accounts make the scope unclear,
 ask which one. If none is connected, report the setup requirement; do not
@@ -25,7 +25,7 @@ broader OAuth scopes. The following flags were checked on gog v0.21.0; consult
 installed help when versions differ. Replace the account placeholder:
 
 ```sh
-rtk gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
+gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
   --enable-commands-exact 'gmail.messages.search,gmail.thread.get' \
   gmail messages search 'in:inbox' --max 30
 ```
@@ -37,7 +37,7 @@ when broader coverage is needed, and disclose any bounded sample or date filter.
 Do not call a partial sample the complete inbox.
 
 ```sh
-rtk gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
+gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
   --enable-commands-exact 'gmail.messages.search,gmail.thread.get' \
   gmail thread get 'THREAD_ID'
 ```

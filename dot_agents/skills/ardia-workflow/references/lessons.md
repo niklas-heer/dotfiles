@@ -4,14 +4,14 @@ Concise, verified cross-site lessons from real `ardia` runs. Keep entries short,
 
 ## 2026-12-02 (`ardia 0.7.0`)
 
-- **Always pass `--session <slug>` under `rtk` and per-turn agent shells.**
-  - *Symptom:* `no_session_tab` immediately after `ardia browse open`, even when chained with `&&` (`rtk ardia browse open … && rtk ardia browse script …`), plus leaked `a-<hash>` sessions and stray tabs.
-  - *Cause:* Automatic session IDs (`a-<hash>`) depend on the calling process ancestry. Each `rtk` invocation and each separate agent shell tool call gets a new PID, generating a different `a-<hash>` session.
+- **Always pass `--session <slug>` in per-turn agent shells.**
+  - *Symptom:* `no_session_tab` in the tool call after `ardia browse open`, plus leaked `a-<hash>` sessions and stray tabs.
+  - *Cause:* Automatic session IDs (`a-<hash>`) depend on the calling process ancestry. Each separate agent shell tool call, and any wrapper around a single command, gets a new PID, generating a different `a-<hash>` session.
   - *Rule:* Pass `--session <task-slug>` (or set `AGENT_BROWSER_SESSION=<task-slug>`) on every `ardia browse` command, and close it with `ardia browse --session <task-slug> close` when done.
 
 - **Never call `browse('close')` inside `ardia browse script`.**
   - *Symptom:* `close can't run inside a script (unknown command)` aborts the script and discards all data gathered before that line.
-  - *Rule:* Return the script's result cleanly and chain `&& rtk ardia browse --session <slug> close` outside the script.
+  - *Rule:* Return the script's result cleanly and chain `&& ardia browse --session <slug> close` outside the script.
 
 - **Never reference `document` or `window` at top-level in `ardia browse script`.**
   - *Symptom:* `ReferenceError: document is not defined`.

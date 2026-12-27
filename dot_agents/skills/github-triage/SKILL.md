@@ -16,8 +16,8 @@ limits the activity summary, not the search for unresolved obligations.
 ## Establish scope
 
 - Honor a named repository, owner, organization, time window, or focus. Otherwise cover the authenticated user's owned repositories and personal obligations across other repositories. Do not restrict a general GitHub sweep to local checkouts or the current directory.
-- Resolve identity with `rtk gh api user --jq .login`; use the configured host/account and make it explicit in the report. For an explicit different host, use that host consistently for CLI searches and API calls. Do not silently switch accounts or broaden access.
-- Use `rtk` where installed. Follow [the command reference](references/commands.md) for discovery and drill-down. Check local `--help` if installed flags or JSON fields differ.
+- Resolve identity with `gh api user --jq .login`; use the configured host/account and make it explicit in the report. For an explicit different host, use that host consistently for CLI searches and API calls. Do not silently switch accounts or broaden access.
+- Follow [the command reference](references/commands.md) for discovery and drill-down. Check local `--help` if installed flags or JSON fields differ.
 - Missing authentication or permissions are coverage gaps, not empty queues. Continue independent accessible queries and report what could not be checked; do not change scopes or retrieve credentials solely for triage.
 
 ## Discover and inspect

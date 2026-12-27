@@ -27,7 +27,7 @@ logs. One draft and a focused revision are usually enough for an initial trial.
 Example, with resolved absolute paths substituted:
 
 ```sh
-rtk codex exec --ephemeral --sandbox read-only -C /absolute/hub \
+codex exec --ephemeral --sandbox read-only -C /absolute/hub \
   --output-last-message /absolute/hub/scratch/storytelling/candidate-draft.md \
   - < /absolute/hub/scratch/storytelling/candidate-brief.md
 ```

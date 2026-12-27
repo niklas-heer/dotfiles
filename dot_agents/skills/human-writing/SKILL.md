@@ -75,7 +75,7 @@ Before delivering a message to another person, a doc, a PR description, or a lon
 Whenever Niklas corrects wording, flags missing context, calls out a phrase that sounds AI-generated or foreign, or confirms a better phrasing habit:
 
 1. Read [references/lessons.md](references/lessons.md) first to avoid duplicates.
-2. Add a concise dated entry to `$(rtk chezmoi source-path)/dot_agents/skills/human-writing/references/lessons.md` (date, medium, what failed vs. what works, why). Consolidate or prune older entries if a rule changes so the log stays short.
+2. Add a concise dated entry to `$(chezmoi source-path)/dot_agents/skills/human-writing/references/lessons.md` (date, medium, what failed vs. what works, why). Consolidate or prune older entries if a rule changes so the log stays short.
 3. If the fix is a recurring literal phrase or structural tell, add it to `scripts/check_prose.py` too.
-4. Apply only the changed skill target (`rtk chezmoi apply ~/.agents/skills/human-writing`) and make an atomic commit in the dotfiles repository per `niklas-preferences/references/git.md`.
+4. Apply only the changed skill target (`chezmoi apply ~/.agents/skills/human-writing`) and make an atomic commit in the dotfiles repository per `niklas-preferences/references/git.md`.
 5. For lasting cross-project research findings (such as new tools or studies), preserve them in the hub per `capture-knowledge`.

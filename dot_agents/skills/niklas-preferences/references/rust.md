@@ -26,7 +26,7 @@ Check whether the project has an effective setup for:
 - CI checks for formatting, compilation, linting, and tests
 - A documented local development workflow
 
-Useful verification commands include (prefix shell invocations with `rtk` where installed):
+Useful verification commands include:
 
 ```sh
 cargo fmt --all -- --check

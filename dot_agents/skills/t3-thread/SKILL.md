@@ -29,7 +29,7 @@ thread is missing here, check `~/.t3/userdata` for a newer `state*.sqlite`.
 
 Always pass `sqlite3 -readonly` with that `mode=ro` URI. The desktop app may be
 running against this database; a write or a lock would corrupt the session
-Niklas is sitting in. `rtk` has no sqlite proxy, so call `sqlite3` directly.
+Niklas is sitting in.
 
 ## 1. Resolve the identifier
 

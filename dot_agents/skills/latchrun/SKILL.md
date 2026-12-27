@@ -88,5 +88,3 @@ Exit codes propagate, including `128 + signal`.
 Latchrun does not confine other processes running as the same user, revoke a credential at its remote service, or keep provider authorization alive. A command that receives a credential can disclose it; output redaction covers exact known values and not encoded or split ones.
 
 Never put a secret value in a profile, an argument, a session name, a path or an operation ID. Profiles hold provider *references* such as `op://vault/item/field`. Keep a profile containing absolute machine paths out of version control.
-
-Prefix commands with `rtk` where it is installed.

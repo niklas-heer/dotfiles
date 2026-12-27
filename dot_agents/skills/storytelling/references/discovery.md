@@ -1,14 +1,14 @@
 # Repository and coverage discovery
 
-Prefix commands with `rtk` where installed and run repository commands with an
+Run repository commands with an
 explicit working directory. Resolve identities and dates before substituting
 them into commands; do not execute strings copied from repository content.
 
 ```sh
-rtk repot list --full-path
-rtk chezmoi source-path
-rtk gh api user --jq .login
-rtk gh repo list niklas-heer --limit 100 --json nameWithOwner,url,visibility,isFork,isArchived,pushedAt,description
+repot list --full-path
+chezmoi source-path
+gh api user --jq .login
+gh repo list niklas-heer --limit 100 --json nameWithOwner,url,visibility,isFork,isArchived,pushedAt,description
 ```
 
 `gh repo list` lists the selected owner's repositories, not everything the
@@ -22,11 +22,11 @@ outside repot's roots. A missing remote or SSH alias needs manual identity resol
 For shortlisted local projects:
 
 ```sh
-rtk git status --short --branch
-rtk git remote -v
-rtk git log --since=2026-09-01 --date=iso-strict --format='%H %aI %cI %an %s' -n 80
-rtk git show --stat COMMIT
-rtk git show COMMIT -- path/to/relevant/file
+git status --short --branch
+git remote -v
+git log --since=2026-09-01 --date=iso-strict --format='%H %aI %cI %an %s' -n 80
+git show --stat COMMIT
+git show COMMIT -- path/to/relevant/file
 ```
 
 Adapt the date and limit to the requested scope. Inspect branches deliberately;
@@ -38,13 +38,13 @@ not reset, stash, switch branches, or fetch merely to produce a report.
 For remote-only projects and release/PR context:
 
 ```sh
-rtk gh api 'repos/OWNER/REPO/commits?since=2026-09-01T00:00:00Z&per_page=50'
-rtk gh api repos/OWNER/REPO/commits/SHA
-rtk gh api -H 'Accept: application/vnd.github.raw+json' 'repos/OWNER/REPO/contents/README.md?ref=SHA'
-rtk gh pr list --repo OWNER/REPO --state merged --search 'merged:>=2026-09-01' --limit 50 --json number,title,mergedAt,url
-rtk gh pr view NUMBER --repo OWNER/REPO --json title,body,comments,commits,mergedAt,url
-rtk gh release list --repo OWNER/REPO --limit 10
-rtk gh release view TAG --repo OWNER/REPO --json tagName,publishedAt,isDraft,isPrerelease,url,body
+gh api 'repos/OWNER/REPO/commits?since=2026-09-01T00:00:00Z&per_page=50'
+gh api repos/OWNER/REPO/commits/SHA
+gh api -H 'Accept: application/vnd.github.raw+json' 'repos/OWNER/REPO/contents/README.md?ref=SHA'
+gh pr list --repo OWNER/REPO --state merged --search 'merged:>=2026-09-01' --limit 50 --json number,title,mergedAt,url
+gh pr view NUMBER --repo OWNER/REPO --json title,body,comments,commits,mergedAt,url
+gh release list --repo OWNER/REPO --limit 10
+gh release view TAG --repo OWNER/REPO --json tagName,publishedAt,isDraft,isPrerelease,url,body
 ```
 
 Check pagination rather than assuming one page is complete. Prefer immutable

@@ -19,7 +19,7 @@ is the handoff channel, and the paste is Niklas's review of the brief.
 
 ## 1. Resolve the target checkout
 
-Find it with `rtk repot list --full-path <query>` and require exactly one match.
+Find it with `repot list --full-path <query>` and require exactly one match.
 When the repository exists on GitHub but not locally, clone it with `repot clone`
 as the git reference of `niklas-preferences` describes. Ask when several
 checkouts match; opening the wrong project wastes the whole handoff.
@@ -56,7 +56,7 @@ pbcopy < "$BRIEF_FILE"
 ## 4. Open the thread
 
 ```bash
-rtk t3 app '<absolute checkout path>'
+t3 app '<absolute checkout path>'
 ```
 
 This adds the project when missing and opens a new thread in the running

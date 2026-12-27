@@ -16,7 +16,6 @@ Invoke with `$whatsapp` in Codex/T3 Code or `/whatsapp` in Claude Code.
 - CLI: [openclaw/wacli](https://github.com/openclaw/wacli), declared in the
   dotfiles `Brewfile` (`openclaw/tap/wacli`). It is a linked device, like
   WhatsApp Web, speaking the unofficial multi-device protocol via whatsmeow.
-  Prefix commands with `rtk` where available.
 - Store: `~/.wacli/` (mode 600) holds the device session keys and the full
   synced message history as plaintext SQLite. Never copy those files, and keep
   other people's messages out of Git, notes, and facts.

@@ -14,3 +14,5 @@ bin/dev-tools/src/decision
 bin/dev-tools/src/lib/opentui.tsx
 bin/dev-tools/py-spike
 docs/superpowers
+.claude/RTK.md
+.codex/RTK.md

@@ -15,7 +15,7 @@ Invoke with `$bluesky` in Codex/T3 Code or `/bluesky` in Claude Code.
 
 - CLI: [mattn/bsky](https://github.com/mattn/bsky), declared in the dotfiles
   `Gofile`, binary at `~/go/bin/bsky`. Agent shells often lack `~/go/bin` on
-  `PATH`; call it by full path. Prefix commands with `rtk` where available.
+  `PATH`; call it by full path.
 - Session: `~/.config/bsky/nheer.bsky.social.auth` holds JWTs and is refreshed
   by every CLI call. `~/.config/bsky/config.json` holds the app password in
   plaintext: never print that file; inspect keys only (`jq keys`).

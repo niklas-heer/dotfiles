@@ -38,12 +38,12 @@ replace the caller's configured model or globally change Claude's settings.
 
 Check `claude --version` and the installed help when flags differ. The following
 was verified with Claude Code 2.1.236 on 2026-09-19. Run in a trusted working
-directory. Prefix shell commands with `rtk` where installed.
+directory.
 
 First check auth with the same process-local environment used for inference:
 
 ```sh
-rtk env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
   -u CLAUDE_CODE_USE_BEDROCK -u CLAUDE_CODE_USE_VERTEX \
   -u CLAUDE_CODE_USE_FOUNDRY -u CLAUDE_CODE_SIMPLE \
   claude --safe-mode --setting-sources '' auth status
@@ -60,7 +60,7 @@ then pass it through stdin. This avoids shell interpretation of supplied text.
 Replace the example input path with the actual file:
 
 ```sh
-rtk env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
+env -u ANTHROPIC_API_KEY -u ANTHROPIC_AUTH_TOKEN -u ANTHROPIC_BASE_URL \
   -u CLAUDE_CODE_USE_BEDROCK -u CLAUDE_CODE_USE_VERTEX \
   -u CLAUDE_CODE_USE_FOUNDRY -u CLAUDE_CODE_SIMPLE \
   claude --safe-mode --setting-sources '' -p --model sonnet \

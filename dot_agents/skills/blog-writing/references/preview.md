@@ -16,7 +16,7 @@ deployment configuration take precedence.
 From the blog checkout:
 
 ```sh
-rtk mise run preview:articles --port 4323
+mise run preview:articles --port 4323
 ```
 
 The existing task supplies `PREVIEW_DRAFTS=true`, `SITE_TEST_DATA=true` and
@@ -25,7 +25,7 @@ healthy server for this checkout when possible; if the port belongs to another
 process, select a free port rather than killing it. Keep the server alive after
 opening the article so Niklas can review and request edits.
 
-The current full check is `rtk mise run check`: sample-data production build,
+The current full check is `mise run check`: sample-data production build,
 pipeline/unit/browser checks, and dependency audit. If its dedicated port 4321
 is occupied, use `PLAYWRIGHT_PORT=44321` for that test run. Do not reuse a live
 user preview as the test runner's managed server. Test new article interactions

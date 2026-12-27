@@ -14,7 +14,6 @@ tap "libracoder/kiri" # https://github.com/libracoder/homebrew-kiri
 brew "git"
 brew "gh" # GitHub repository discovery and collaboration
 brew "mise" # project tool versions and development tasks
-brew "rtk" # shared agent command-output conventions
 brew "coreutils"
 
 # CLI apps

@@ -7,7 +7,7 @@ Send sanitized evidence, not just URLs the oracle cannot read. Replace private r
 For example, from the resolved hub checkout:
 
 ```sh
-rtk ./target/release/capture-gate ask <<'JSON'
+./target/release/capture-gate ask <<'JSON'
 {
   "state": {
     "item": "candidate_a",
