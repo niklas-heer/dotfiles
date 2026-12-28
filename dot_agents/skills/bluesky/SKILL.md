@@ -93,3 +93,11 @@ screenshot of the profile page.
 
 Record CLI behaviour changes in the hub fact, not in this skill. Keep the app
 password, JWTs, and other people's posts out of Git and notes.
+
+## Without the CLI: the web composer (verified 2026-12-28)
+
+The Linux laptop has no `bsky` binary or session, but its browser is signed in to bsky.app. Through Claude in Chrome:
+open `https://bsky.app/`, click `Compose new post`, type the text, and end a link with a space. The composer then adds a
+link card. A YouTube link becomes a playable video card, which the CLI can't make, so no image is needed. Click
+`Publish post`. The stored text shows the link without `https://`; the facet keeps the full address. Verify with
+`app.bsky.feed.getAuthorFeed` on `public.api.bsky.app`.
