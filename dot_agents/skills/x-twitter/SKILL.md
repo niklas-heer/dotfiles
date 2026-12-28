@@ -36,6 +36,13 @@ X's UI is in **German** here (`Posten`, `Startseite`, `Entwürfe`).
 A link at the end of the text becomes a **card**. A YouTube link shows the video's thumbnail and plays inline, and the
 URL itself is hidden from the text. Don't attach an image when the link has a good card.
 
+## New composer (seen 2026-12-28 on the Linux laptop)
+
+The `data-testid` names above were gone. In `[role=dialog]` the text field is a plain `textarea` ("Was gibt's Neues?"),
+so `value` shows the exact text, and the button reads **Post**. Confirm the account by the account menu button
+("Niklas Heer @niklas_heer"). After sending, X shows "Dein Post wurde gesendet." and the profile had it at once. The
+YouTube link became a card.
+
 ## Reply
 
 Open the post's `/status/<id>` page and write in the reply box under it, which is also `tweetTextarea_0`, then click
