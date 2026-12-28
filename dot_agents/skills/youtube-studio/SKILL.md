@@ -49,7 +49,8 @@ edits. Filter by `offsetParent` before treating either as real.
 1. Open `https://studio.youtube.com/channel/UCeFBBW4lnDPQ3TArs--O9ZA/videos/upload?d=ud`, which opens the upload dialog
    directly (since 2026-11-26 the dashboard has only `Erstellen`, no `Videos hochladen` button), and wait for
    `ytcp-uploads-dialog input[type=file]`. Upload videos through the T3 preview pane: Claude in Chrome's `file_upload`
-   takes at most 10 MB per call, so it only suits thumbnails and captions.
+   takes at most 10 MB per call, so it suits thumbnails and captions. If the pane isn't signed in, see *Large files through
+   Claude in Chrome* below.
 2. `upload` the absolute file path into that selector, then wait for `#title-textarea #textbox`.
 3. Studio fills in an **old title and description template**. Replace both: `type` with `clear: true` into
    `#title-textarea #textbox` and `#description-textarea #textbox`, which keeps newlines. Read both back with `innerText`.
@@ -71,6 +72,19 @@ Pitfalls (T3 preview pane, 2026-12-25):
   put the caret at the end, then `document.execCommand('insertText', …)`.
 - **Second subtitle language:** `…/translations` → `Sprache hinzufügen` → the language → `Hinzufügen` in the row
   `Manuelle Untertitel` (the first `Hinzufügen` is the thumbnail), then the same upload steps as for captions.
+
+**Large files through Claude in Chrome** (166 MB from the Linux laptop, 2026-12-28; about a minute for 17 parts). There the
+T3 pane was signed out and `ardia browse` was switched off, but the extension's browser was signed in:
+1. Split the file into parts under 10 MB (`split -b 9900000 -d`).
+2. Add your own `<input type=file>` to the upload dialog with `javascript_tool`. Its `change` handler stores each file's
+   `arrayBuffer()` by name. Send the parts to it one by one with `file_upload`.
+3. Join them into one `File` and compare its SHA-256 (`crypto.subtle.digest`) with the local file.
+4. Put that `File` into `ytcp-uploads-dialog input[type=file]` through a `DataTransfer` and dispatch `change`.
+
+Save the upload as **Private** first, add the captions, wait until HD processing is done, then switch to Public on the
+edit page: `ytcp-video-metadata-visibility` → `PUBLIC` → `Fertig` → `Speichern`. The first viewers then get everything.
+Screenshots of Studio can time out in the extension; read the page with `javascript_tool` instead.
+For a game, choose the category `Gaming`.
 
 For the details worth setting on every video (text, tags, thumbnail, captions, announcing it), use the
 `youtube-publish` skill. It decides what to set; this section says how.
