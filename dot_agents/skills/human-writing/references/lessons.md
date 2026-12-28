@@ -44,3 +44,7 @@ Living log of Niklas's concrete writing preferences and corrections. Keep entrie
 
 - **Keep casual WhatsApp replies short and human.** Do not pad chat replies into multi-paragraph recaps or LinkedIn-style summaries of someone's CV or background. Keep it to a few brief, natural lines.
 - **Do not repeat reactions in text.** If Niklas already reacted to a message or video, leave it out of the written reply unless he asks to comment on it.
+
+## 2026-12-28 (Email to a relative)
+
+- **Do not introduce Niklas to people who may know him.** A draft to his great-uncle opened with *"Ich bin Niklas, der Sohn von Ellen"*, although they had met. For family and friends, leave out who he is and how they are related unless he says they are strangers. Ask if it matters.
