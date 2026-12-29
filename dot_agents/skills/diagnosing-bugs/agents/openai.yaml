@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagnosing bugs"
+  short_description: "Find the cause of a hard bug with a fast failing check"
+  default_prompt: "Use $diagnosing-bugs to find the cause of this bug."
+policy:
+  allow_implicit_invocation: true

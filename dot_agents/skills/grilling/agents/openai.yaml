@@ -1,0 +1,6 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Interview me about a plan until every decision is settled"
+  default_prompt: "Use $grilling to interview me about this plan before any work starts."
+policy:
+  allow_implicit_invocation: true
