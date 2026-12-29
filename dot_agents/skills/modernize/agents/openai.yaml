@@ -1,0 +1,6 @@
+interface:
+  display_name: "Modernize PR"
+  short_description: "Bring an old pull request up to date, or say it should close"
+  default_prompt: "Use $modernize to update this old pull request and tell me whether it should stay open."
+policy:
+  allow_implicit_invocation: true

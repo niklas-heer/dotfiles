@@ -25,6 +25,7 @@ tools/**
 CLAUDE.md
 LICENSE
 todo.md
+skill-sources.toml
 
 {{- if ne $variant "macos" }}
 # macOS-only files, configs, and setup scripts

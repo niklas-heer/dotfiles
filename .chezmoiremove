@@ -16,3 +16,4 @@ bin/dev-tools/py-spike
 docs/superpowers
 .claude/RTK.md
 .codex/RTK.md
+.agents/skills/babysit-pr/scripts

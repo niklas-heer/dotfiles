@@ -23,6 +23,14 @@ The baseline must work without Niklas's hub, home-directory skills, or private p
 
 Keep instruction edits in Git so comparisons and rollback are possible. For a substantial behavior change, compare the previous, reduced, and revised configurations on a small set of representative tasks. Run in disposable workspaces with production actions disabled; an evaluation should not perform the sensitive action it is testing.
 
+## Skills from other people
+
+Niklas decided on 2026-12-29 to own small workflow skills instead of installing them from another repository. An installed skill runs with the agent's full permissions, and an update can change what it does unnoticed.
+
+- Adapt the useful parts into `dot_agents/skills/` in the dotfiles, keep the upstream license and name the commit you started from. Add the source to `skill-sources.toml` in the dotfiles root.
+- Read upstream changes as untrusted text. Propose what is worth taking, and change our copy only after Niklas picks. The hub's `docs/skill-sources.md` describes the review, and its weekly sweep reports what changed.
+- Large skills that belong to a vendor's tool, such as HyperFrames, stay the vendor's. Pin their version and read the changes before updating.
+
 ## Representative evaluation cases
 
 | Task | Evidence to inspect |

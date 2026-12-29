@@ -1,0 +1,37 @@
+# Skills adapted from other people's repositories. Our copies live in
+# dot_agents/skills/ and only change through a commit here.
+#
+# The hub's `mise run skill-sources` compares each source with the commit we last
+# reviewed and reports what changed upstream. It never installs anything. After a
+# review, update `reviewed` and `reviewed_on`, also when nothing was worth taking.
+
+[[source]]
+name = "tstack"
+url = "https://github.com/t3dotgg/tstack.git"
+branch = "main"
+reviewed = "b4260d887cf22bd26617cdf86847138577d46414"
+reviewed_on = "2026-12-29"
+
+[source.skills] # our name = upstream folder
+babysit-pr = "skills/babysit-pr"
+catch-up = "skills/catch-up"
+council = "skills/council"
+file-pr = "skills/file-pr"
+full-send = "skills/full-send"
+full-stop = "skills/full-stop"
+leaving-pr-comments = "skills/leaving-pr-comments"
+modernize = "skills/modernize"
+sol-loop = "skills/sol-loop"
+takeover = "skills/takeover"
+
+[[source]]
+name = "mattpocock"
+url = "https://github.com/mattpocock/skills.git"
+branch = "main"
+reviewed = "558baad362af1352fb24c7998d758ba15ed8d581"
+reviewed_on = "2026-12-29"
+
+[source.skills]
+diagnosing-bugs = "skills/engineering/diagnosing-bugs"
+grilling = "skills/productivity/grilling"
+retro = "skills/engineering/retro"

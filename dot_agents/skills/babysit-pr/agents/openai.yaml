@@ -1,0 +1,6 @@
+interface:
+  display_name: "Babysit PR"
+  short_description: "Watch a pull request through checks and review"
+  default_prompt: "Use $babysit-pr to watch this pull request through checks and review."
+policy:
+  allow_implicit_invocation: true

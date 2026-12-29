@@ -1,0 +1,6 @@
+interface:
+  display_name: "Council"
+  short_description: "Review by Claude Fable and GPT Sol until both are satisfied"
+  default_prompt: "Use $council to review this change."
+policy:
+  allow_implicit_invocation: true

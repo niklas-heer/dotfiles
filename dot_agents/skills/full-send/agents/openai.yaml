@@ -1,0 +1,6 @@
+interface:
+  display_name: "Full send"
+  short_description: "Take a change to a merged pull request unattended"
+  default_prompt: "Use $full-send to take this to a merged pull request."
+policy:
+  allow_implicit_invocation: true

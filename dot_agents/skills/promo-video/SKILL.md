@@ -17,9 +17,9 @@ publishing. The films made this way, their checkouts and what each taught are li
 
 ## Who does what
 
-Orchestrate from one thread; delegate the work. The council is the models Niklas names; his standing instruction
-names the latest Claude Fable and GPT Sol. If none are named, use the latest flagship from two providers. Resolve them with
-`orchestrator_capabilities` and start each with `delegate_task`.
+Orchestrate from one thread; delegate the work. The council is the models Niklas names; his standing choice is
+in the [council skill](../council/SKILL.md). Resolve them with `orchestrator_capabilities` and start each with
+`delegate_task`.
 
 | Work | Model |
 | --- | --- |

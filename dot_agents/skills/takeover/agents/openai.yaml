@@ -1,0 +1,6 @@
+interface:
+  display_name: "Takeover"
+  short_description: "Finish someone else's pull request, branch or thread"
+  default_prompt: "Use $takeover to finish this work and keep its author credited."
+policy:
+  allow_implicit_invocation: true

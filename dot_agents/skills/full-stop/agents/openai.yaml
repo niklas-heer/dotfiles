@@ -1,0 +1,6 @@
+interface:
+  display_name: "Full stop"
+  short_description: "Prepare a pull request for Niklas to merge"
+  default_prompt: "Use $full-stop to get this pull request ready for me to merge."
+policy:
+  allow_implicit_invocation: true

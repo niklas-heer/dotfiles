@@ -1,0 +1,6 @@
+interface:
+  display_name: "Catch up"
+  short_description: "Say where an old thread stands and what to do next"
+  default_prompt: "Use $catch-up to tell me where this thread stands."
+policy:
+  allow_implicit_invocation: true

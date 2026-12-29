@@ -1,0 +1,6 @@
+interface:
+  display_name: "Leaving PR comments"
+  short_description: "Format and check comments agents post on GitHub"
+  default_prompt: "Use $leaving-pr-comments to post this comment for me."
+policy:
+  allow_implicit_invocation: true
