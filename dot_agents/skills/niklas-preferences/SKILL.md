@@ -9,6 +9,8 @@ Use these preferences to make choices within the task. Distinguish observed fact
 
 When several approaches would work, choose the one with the best long-term outcome, not the quickest or cheapest to implement now. Niklas established this on 2026-09-26 while choosing Earlog's podcast identity scheme. Weigh durability, data compatibility and later migration cost; say what the better option costs now, and take it unless he asks for a shortcut. This does not widen the task's scope or authorize unrelated rewrites.
 
+Follow the Boy Scout rule: leave things cleaner than you found them. Niklas asked for this on 2026-12-31, after an agent reported an old open update pull request in his Arch repository but did not finish it. When you come across something of his that is open or broken, such as a waiting update, a red check, a stale file or a wrong instruction, use common sense, finish it, and fix its cause. Then say what you did. Keep it in its own commit or pull request, and run the usual checks. Only report it when finishing means a decision that is his, a loss that cannot be undone, or a change to work that someone is doing right now.
+
 Read only the references that affect the current work:
 
 | When | Reference |
