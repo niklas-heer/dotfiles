@@ -51,13 +51,20 @@ gwscli gmail search_threads --query='in:inbox' --pageSize=30
 gwscli gmail get_thread --threadId=ID
 ```
 
-- Every change stops for approval. Only the user may answer: show them the
-  question, then pass their choice on standard input. Never answer it yourself,
-  and never write a script that does.
+- Every change stops for approval, and archiving offers only "Allow once" or
+  "Don't allow". Only the user may answer: show them the question, then pass
+  their choice on standard input. Never answer it yourself.
 - Run changes with a closed or piped standard input, since an open one waits
   forever. Archiving is `unlabel_message --messageId=ID --labelIds=INBOX`.
-- For a large Gmail cleanup, propose a Gmail search or filter the user can apply
-  in one go, because approvals come one message at a time.
+- To archive several threads on one answer, use `scripts/gmail_archive.py`:
+  1. `plan 'in:inbox is:unread' -o plan.json`, then remove what should stay.
+     Keep invoices, orders, account and security notices, contracts and people.
+  2. `check plan.json` compares every prompt with the list and changes nothing.
+  3. Show the user every sender and subject on the list, and ask whether they
+     allow all of them once. A general request to clean up is not that answer.
+  4. After an explicit yes, `show plan.json` gives the code for
+     `apply plan.json --user-allowed-once CODE`. The code fits only that list.
+     Never reuse an answer for another list.
 - `gog` still works, but Google's terms exclude agent use from 2027-02-01. Do not
   use it for Gmail from that date.
 
