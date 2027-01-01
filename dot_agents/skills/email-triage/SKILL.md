@@ -1,6 +1,6 @@
 ---
 name: email-triage
-description: Review the current Gmail inbox, identify messages needing attention, and recommend replies or next steps using the installed gog CLI. Use for an email overview, inbox triage, or deciding which messages to handle next.
+description: Review Niklas's inboxes (Gmail, mailbox.org and Infomaniak), identify messages needing attention, and recommend replies or next steps using the installed gwscli and Himalaya CLIs. Use for an email overview, inbox triage, searching mail, archiving or trashing messages, or deciding which messages to handle next.
 ---
 
 # Email triage
@@ -14,33 +14,58 @@ Honor any supplied account, query, time window, or focus.
 
 ## Access and scope
 
-Use the installed `gog` CLI.
-Check accounts with `gog auth list --json --no-input`. Use an explicitly selected
-account, or the sole Gmail account. If multiple accounts make the scope unclear,
-ask which one. If none is connected, report the setup requirement; do not
-start OAuth or retrieve credentials just to produce an overview.
+Three mailboxes, two tools. Cover all three by default and report each one's
+coverage. When the request names an account, use only that one.
 
-For overview calls, restrict the CLI to read commands even if the account has
-broader OAuth scopes. The following flags were checked on gog v0.21.0; consult
-installed help when versions differ. Replace the account placeholder:
+| Mailbox | Tool | Name |
+| --- | --- | --- |
+| Gmail | `gwscli` | the signed-in account |
+| mailbox.org | `himalaya` | `nheer`, local copy `nheer-local` |
+| Infomaniak | `himalaya` | `family`, local copy `family-local` |
+
+If a tool is not signed in, report that and continue with the others. Do not
+start a sign-in or retrieve credentials just to produce an overview.
+
+### mailbox.org and Infomaniak
 
 ```sh
-gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
-  --enable-commands-exact 'gmail.messages.search,gmail.thread.get' \
-  gmail messages search 'in:inbox' --max 30
+himalaya -a nheer envelope list -s 30 --json
+himalaya -a nheer envelope search --json is:unread date:7d
+himalaya -a nheer-local envelope search --json invoice
+himalaya -a nheer message read ID
 ```
+
+- The plain account reads the mail server. The `-local` account reads the copy
+  Neverest keeps, which also holds its search index. IDs differ between the two,
+  so act on a message through the account that listed it.
+- Reading a message leaves it unread unless you pass `--seen`.
+- Changes, only when authorized: `message move --to archive ID...` archives,
+  `message delete ID...` moves to Trash, and a second delete from Trash is final.
+- Changes made through `-local` wait in a queue until `neverest sync` sends them.
+  Prefer the plain account when the change should happen now.
+
+### Gmail
+
+```sh
+gwscli gmail search_threads --query='in:inbox' --pageSize=30
+gwscli gmail get_thread --threadId=ID
+```
+
+- Every change stops for approval. Only the user may answer: show them the
+  question, then pass their choice on standard input. Never answer it yourself,
+  and never write a script that does.
+- Run changes with a closed or piped standard input, since an open one waits
+  forever. Archiving is `unlabel_message --messageId=ID --labelIds=INBOX`.
+- For a large Gmail cleanup, propose a Gmail search or filter the user can apply
+  in one go, because approvals come one message at a time.
+- `gog` still works, but Google's terms exclude agent use from 2027-02-01. Do not
+  use it for Gmail from that date.
 
 Start with metadata and fetch candidate thread context before assigning a next
-action. Search all inbox messages by default: unread status alone misses work.
-Deduplicate messages by thread ID. Preserve pagination metadata; use `--page`
-when broader coverage is needed, and disclose any bounded sample or date filter.
-Do not call a partial sample the complete inbox.
-
-```sh
-gog --account 'ACCOUNT' --no-input --json --gmail-no-send \
-  --enable-commands-exact 'gmail.messages.search,gmail.thread.get' \
-  gmail thread get 'THREAD_ID'
-```
+action. List all inbox messages by default: unread status alone misses work.
+Group messages by thread. Follow pagination when broader coverage is needed, and
+disclose any bounded sample or date filter. Do not call a partial sample the
+complete inbox.
 
 Read enough of the latest thread to establish who owes a response and whether
 the request has already been resolved. Check message dates, real deadlines,
@@ -68,9 +93,8 @@ requested reply text; consult another model only when the user requests it.
 An overview authorizes reads and recommendations. Draft reply text in the
 conversation when requested. Sending, creating a Gmail draft, marking read,
 archiving, deleting, labeling, or unsubscribing requires actual task
-authorization; a suggested action does not supply it. Do not execute writes
-through these read-only commands. If a later request authorizes a change,
-refresh the selected thread and use the appropriately scoped workflow.
+authorization; a suggested action does not supply it. If a later request authorizes a change,
+refresh the selected thread first and change only what was authorized.
 
 Keep message bodies and ephemeral inbox rankings out of Git and durable
 knowledge records. Do not create mailbox exports as a side effect of triage.
