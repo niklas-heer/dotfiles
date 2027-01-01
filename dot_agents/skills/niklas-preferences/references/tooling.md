@@ -20,6 +20,14 @@ Niklas prefers Dagger with the Dang SDK for CI and, when delivery automation is 
 
 For local container engines on macOS, **Kiri** is the default Docker context (`kiri`, socket `unix://$HOME/.kiri/run/docker.sock`), with **OrbStack** (`docker --context orbstack`, socket `unix://$HOME/.orbstack/run/docker.sock`) kept as the fallback when Kiri lacks a needed capability or hits a compatibility issue (confirmed 2026-12-03; Colima removed, superseding the 2026-09-19 Apple `container`/Colima default). Try Kiri first for Docker, Compose, and build workloads; note that `/var/run/docker.sock` still points to OrbStack, so tools that bypass Docker contexts need `DOCKER_HOST=unix://$HOME/.kiri/run/docker.sock` to reach Kiri. Host SSH agent forwarding into Kiri uses `/run/host-services/ssh-auth.sock` backed by 1Password (`SSH_AUTH_SOCK` in `~/.zprofile` and `launchctl`). Images and volumes are separate per runtime; do not install another engine as an extra fallback.
 
+## Heavy builds and tests
+
+Niklas rents a Linux build server and said on 2027-01-01 that every project may use it, so that his computers stay free. When `away` is installed, put it before a command that keeps several processor cores busy for more than about a minute, such as `away mise run check`. It runs the command on the server in a copy of the current folder, or locally when the server is full.
+
+- Before a project's first use, read `facts/rented-build-server.md` in the hub. It explains the tools, secrets and limits.
+- Keep speed measurements, checks for macOS and anything that needs credentials on the local computer.
+- When `away` is missing, run the command locally. The server is temporary, so do not make a project depend on it.
+
 ## Close the windows you open
 
 Niklas found many leftover terminal windows on his MacBook Pro and asked on 2026-12-28 that agents close the windows they open. This applies on every machine, including one you reach through another thread.
