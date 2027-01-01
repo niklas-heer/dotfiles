@@ -59,7 +59,7 @@ gwscli gmail get_thread --threadId=ID
 - To archive several threads, prefer `scripts/gmail-archive.mr`. The user runs it
   in their own terminal, picks the emails and confirms once:
   `besuch run ~/.agents/skills/email-triage/scripts/gmail-archive.mr [FILE]`.
-  It needs a Besuch newer than 0.4.0 and refuses to run for an agent. FILE is
+  It needs Besuch 0.5.0 or later and refuses to run for an agent. FILE is
   optional: a JSON list of thread IDs you suggest, which start picked. Keep
   invoices, orders, account and security notices, contracts and people off it.
 - If the user wants to answer in the chat instead, use `scripts/gmail_archive.py`:
