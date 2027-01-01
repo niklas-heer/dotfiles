@@ -23,6 +23,7 @@ brew "hcloud" # hetzner cloud command line interface
 brew "gitmoji" # getting emojis for commit messages
 brew "lazygit" # cli client for git
 brew "lazydocker" # cli client for docker
+brew "niklas-heer/tap/besuch" # run Morrow scripts and choose what they may do (my own app)
 brew "niklas-heer/tap/repot" # organise, navigate and safely sync Git repositories
 brew "ghq" # kept alongside repot; both read ghq.root
 brew "fzf" # fuzzy finder
