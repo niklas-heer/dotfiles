@@ -56,7 +56,13 @@ gwscli gmail get_thread --threadId=ID
   their choice on standard input. Never answer it yourself.
 - Run changes with a closed or piped standard input, since an open one waits
   forever. Archiving is `unlabel_message --messageId=ID --labelIds=INBOX`.
-- To archive several threads on one answer, use `scripts/gmail_archive.py`:
+- To archive several threads, prefer `scripts/gmail-archive.mr`. The user runs it
+  in their own terminal, picks the emails and confirms once:
+  `besuch run ~/.agents/skills/email-triage/scripts/gmail-archive.mr [FILE]`.
+  It needs a Besuch newer than 0.4.0 and refuses to run for an agent. FILE is
+  optional: a JSON list of thread IDs you suggest, which start picked. Keep
+  invoices, orders, account and security notices, contracts and people off it.
+- If the user wants to answer in the chat instead, use `scripts/gmail_archive.py`:
   1. `plan 'in:inbox is:unread' -o plan.json`, then remove what should stay.
      Keep invoices, orders, account and security notices, contracts and people.
   2. `check plan.json` compares every prompt with the list and changes nothing.

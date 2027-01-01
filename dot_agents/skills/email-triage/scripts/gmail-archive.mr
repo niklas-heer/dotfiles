@@ -1,0 +1,131 @@
+// allow: exec gwscli because it lists your emails and archives the ones you pick
+// allow: env HOME because gwscli keeps your login there
+// allow: stdin because you pick the emails
+// allow: read args because a file can suggest emails
+
+/// Pick Gmail threads from the inbox and archive them.
+///
+///     besuch run gmail-archive.mr [suggestions.json]
+///
+/// The file holds a JSON list of thread IDs. They start picked and come first. Google asks for
+/// approval on every change, and only the account's owner may give it. So the script stops when
+/// an agent starts it, and passes on "Allow once" only for threads picked and confirmed here.
+
+import besuch
+
+import sys
+
+import ui
+
+const QUERY: String = "in:inbox is:unread"
+
+/// A list with more pages than this is too long to read through.
+const PAGES: Int = 4
+
+record Message {
+    sender: Option<String>,
+    subject: Option<String>,
+    date: Option<String>,
+}
+
+record Thread {
+    id: String,
+    messages: List<Message>,
+    messageCount: Option<Int>,
+}
+
+record Page {
+    threads: Option<List<Thread>>,
+    nextPageToken: Option<String>,
+}
+
+record Inbox {
+    threads: List<Thread>,
+    complete: Bool,
+}
+
+fn gmail(args: List<String>, answer: String) -> Result<String, String> {
+    let done = sys.exec("gwscli", ["gmail"].concat(args), answer)?
+    if done.code == 0 { Ok(done.stdout) } else { Err("gwscli: " + done.stderr.trim()) }
+}
+
+fn inbox() -> Result<Inbox, String> {
+    let mut threads: List<Thread> = []
+    let mut token = ""
+    for _page in 0..PAGES {
+        let more = if token.is_empty() { [] } else { ["--pageToken=" + token] }
+        let text = gmail(["search_threads", "--query=" + QUERY, "--pageSize=50"].concat(more), "")?
+        let page: Page = text.parse_json()?
+        threads = threads.concat(page.threads.unwrap_or([]))
+        token = page.nextPageToken.unwrap_or("")
+        if token.is_empty() { return Ok(Inbox(threads: threads, complete: true)) }
+    }
+    Ok(Inbox(threads: threads, complete: false))
+}
+
+fn label(thread: Thread) -> String {
+    let count = thread.messageCount.unwrap_or(1)
+    let more = if count > 1 { f"  ({count} messages)" } else { "" }
+    match thread.messages.get(0) {
+        Some(first) => {
+            let day = first.date.unwrap_or("").split("T")[0]
+            let subject = first.subject.unwrap_or("(no subject)")
+            day + "  " + ui.fit(first.sender.unwrap_or("?"), 28) + "  " + subject + more
+        },
+        None => thread.id,
+    }
+}
+
+fn emails(count: Int) -> String { if count == 1 { "1 email" } else { f"{count} emails" } }
+
+pub fn main(args: List<String>) -> Result<Unit, String> {
+    if besuch.agent() {
+        return Err("Only a person may pick and approve. Ask them to run this in their own terminal.")
+    }
+    let suggested: List<String> = match args.get(0) {
+        Some(path) => sys.read_text(path)?.parse_json()?,
+        None => [],
+    }
+
+    ui.status("Reading your inbox")
+    let found = inbox()?
+    if found.threads.is_empty() {
+        sys.println(ui.notice(ui.Tone::Success, "No unread emails in the inbox."))
+        return Ok(())
+    }
+    if !found.complete {
+        sys.println(ui.notice(ui.Tone::Note, f"Showing the newest {found.threads.len()} only."))
+    }
+    let first = found.threads.filter(|thread| suggested.contains(thread.id))
+    let threads = first.concat(found.threads.filter(|thread| !suggested.contains(thread.id)))
+    let mut picked: List<Int> = []
+    for at in 0..first.len() { picked.push(at) }
+
+    let question = "Which emails do you want to archive?"
+    let Some(chosen) = ui.choose_many(question, threads.map(|thread| label(thread)), picked) else {
+        return Err("Nothing archived.")
+    }
+    if chosen.is_empty() { return Err("Nothing archived.") }
+    if ui.confirm(f"Allow once for each of these {emails(chosen.len())}?") != Some(true) {
+        return Err("Nothing archived.")
+    }
+
+    let mut done = 0
+    for at in chosen {
+        ui.status(f"Archiving {done + 1} of {chosen.len()}")
+        let change = ["unlabel_thread", "--threadId=" + threads[at].id, "--labelIds=INBOX"]
+        match gmail(change, "ALLOW_ONCE\n") {
+            Ok(_) => { done += 1 },
+            Err(why) => { return Err(f"Stopped after {emails(done)}, at: {label(threads[at])}\n{why}") },
+        }
+    }
+
+    ui.status("Checking the inbox")
+    let after = inbox()?.threads.map(|thread| thread.id)
+    let left = chosen.filter(|at| after.contains(threads[at].id))
+    if !left.is_empty() {
+        return Err(f"Gmail still lists {emails(left.len())} of {done} in the inbox. Look again in a minute.")
+    }
+    sys.println(ui.notice(ui.Tone::Success, f"Archived {emails(done)}. Nothing was deleted."))
+    Ok(())
+}
