@@ -48,6 +48,7 @@ install_monolisa_fonts.sh
 5-go-globals.sh
 6-cpuflight-agent.sh
 7-resolve-crashguard-agent.sh
+8-mail-agents.sh
 {{- end }}
 
 {{- if eq $variant "linux-omarchy" }}

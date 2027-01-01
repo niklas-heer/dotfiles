@@ -1,0 +1,26 @@
+#!/bin/bash
+{{ if eq .chezmoi.os "darwin" }}
+# Reloads the mail watcher (Carillon) and the periodic mail sync (Neverest).
+# watch hash: {{ include "private_Library/LaunchAgents/com.niklasheer.mail-watch.plist.tmpl" | sha256sum }}
+# sync hash: {{ include "private_Library/LaunchAgents/com.niklasheer.mail-sync.plist.tmpl" | sha256sum }}
+set -euo pipefail
+
+# Their configs hold the mail accounts and stay out of this public repository.
+for config in "$HOME/.config/carillon/config.toml" "$HOME/.config/neverest/config.toml"; do
+  if [[ ! -f "$config" ]]; then
+    echo "Skipping the mail jobs: $config is missing."
+    exit 0
+  fi
+done
+
+domain="gui/$(id -u)"
+for label in com.niklasheer.mail-watch com.niklasheer.mail-sync; do
+  launchctl bootout "$domain/$label" 2>/dev/null || true
+  # bootout returns before the old service is gone; loading too early fails with error 5.
+  for _ in {1..100}; do
+    launchctl print "$domain/$label" >/dev/null 2>&1 || break
+    sleep 0.1
+  done
+  launchctl bootstrap "$domain" "$HOME/Library/LaunchAgents/$label.plist"
+done
+{{ end }}

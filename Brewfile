@@ -9,6 +9,7 @@ tap "niklas-heer/tap" # https://github.com/niklas-heer/homebrew-tap
 tap "nur-taskrunner/homebrew", "https://github.com/nur-taskrunner/homebrew.git" # https://github.com/nur-taskrunner/homebrew
 tap "satococoa/tap" # https://github.com/satococoa/homebrew-tap
 tap "libracoder/kiri" # https://github.com/libracoder/homebrew-kiri
+tap "pimalaya/tap" # https://github.com/pimalaya/homebrew-tap
 
 # Basics
 brew "git"
@@ -50,6 +51,9 @@ brew "tdx" # better todos for git (my own package)
 brew "vrdx" # decision records in Markdown (my own package)
 brew "satococoa/tap/wtp" # Git worktree management tool
 brew "googleworkspace-cli" # Google Workspace CLI (`gws`) for Drive, Gmail, Calendar and more
+brew "himalaya" # email from the command line, for agents
+brew "pimalaya/tap/neverest" # local, searchable copy of the mailboxes Himalaya reads
+brew "pimalaya/tap/carillon" # runs a command when mail arrives
 
 # Desktop apps
 cask "zed" # editor of choice over vscode
